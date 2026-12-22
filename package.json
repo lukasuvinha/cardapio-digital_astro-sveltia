@@ -15,14 +15,14 @@
     "auditoria": "astro check ; eslint . ; prettier --check . ; knip ; npm audit ; npm outdated"
   },
   "dependencies": {
-    "astro": "^5.14.1"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.5",
     "eslint": "^10.15.0",
-    "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.14.0",
     "js-yaml": "^5.2.1",
     "knip": "^6.48.0",
@@ -30,10 +30,14 @@
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
   },
   "overrides": {
-    "@astrojs/compiler-rs": "0.6.0",
-    "@astrojs/compiler-binding": "0.6.0"
+    "prettier-plugin-astro": {
+      "@astrojs/compiler-rs": "^0.6.0"
+    },
+    "astro-eslint-parser": {
+      "@astrojs/compiler-rs": "^0.6.0"
+    }
   }
 }

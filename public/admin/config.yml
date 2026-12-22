@@ -1,6 +1,6 @@
 # Configuracao do Sveltia CMS (painel do dono da loja).
 # Os campos abaixo correspondem 1:1 ao schema Zod da Content Collection do Astro
-# em src/content/config.ts (via src/content/produto-schema.ts).
+# em src/content.config.ts (via src/content/produto-schema.ts).
 
 backend:
   name: github
@@ -557,7 +557,7 @@ collections:
       #     docs/CUPONS-E-PEDIDOS.md, secao "Editar o texto do WhatsApp
       #     manualmente". Mantido comentado para referencia/reativacao rapida:
       #     o arquivo src/content/configuracoes/whatsapp.json continua
-      #     existindo, mas fora desta collection (ver src/content/config.ts).
+      #     existindo, mas fora desta collection (ver src/content.config.ts).
       # - name: whatsapp
       #   label: "Mensagem do WhatsApp"
       #   file: "src/content/configuracoes/whatsapp.json"

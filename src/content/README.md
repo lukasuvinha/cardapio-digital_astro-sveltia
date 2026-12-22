@@ -1,6 +1,6 @@
 # src/content
 
-**Content Collections do Astro** (ver `config.ts`).
+**Content Collections do Astro** (ver [`../content.config.ts`](../content.config.ts)).
 
 ## Collection `produtos`
 
@@ -54,7 +54,7 @@ Os componentes/páginas leem via `getProdutos()` em
   Lógica de validade/desconto em [`src/lib/coupon.ts`](../lib/coupon.ts). Ver
   [`docs/CUPONS-E-PEDIDOS.md`](../../docs/CUPONS-E-PEDIDOS.md).
 - **`configuracoes/`** — arquivos singulares editados no painel em
-  **Configurações**. Cada um é uma collection própria em `config.ts` (cada
+  **Configurações**. Cada um é uma collection própria em `src/content.config.ts` (cada
   collection do Astro só aceita um schema):
 
   | Arquivo | Collection | Schema | O que configura |
