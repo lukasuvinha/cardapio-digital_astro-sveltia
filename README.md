@@ -30,6 +30,7 @@ no navegador.
 ## Funcionalidades
 
 ### Para o cliente
+
 - Cardápio em grade com filtro por categoria, sem recarregar a página. Cada
   categoria tem a sua cor, e os produtos podem ir direto para o carrinho pelo
   botão "+" do card.
@@ -48,6 +49,7 @@ no navegador.
   horário de pedidos.
 
 ### Para quem vende
+
 - Painel visual em `/admin` para cadastrar produtos, categorias e fotos.
 - Produtos podem ser marcados como esgotados ou escondidos do site sem serem apagados.
 - Cupons com validade por data ou até um horário exato, e uso único por cliente.
@@ -63,6 +65,7 @@ no navegador.
   desligados no painel; cada rede só aparece com o link do perfil.
 
 ### Confiabilidade
+
 - Mais de 270 testes automatizados cobrindo carrinho, cupons, mensagem do pedido,
   regras do painel, renderização das páginas, contraste de cores do tema e
   acessibilidade das janelas (foco, teclado, leitor de tela).
@@ -92,14 +95,14 @@ servidor para atualizar.
 
 ## Tecnologias
 
-| Camada | Tecnologia |
-|---|---|
-| Site | [Astro](https://astro.build), gerado como site estático |
-| Conteúdo | Content Collections com validação de schema |
-| Painel | [Sveltia CMS](https://github.com/sveltia/sveltia-cms), baseado em Git |
+| Camada          | Tecnologia                                                                                                  |
+| --------------- | ----------------------------------------------------------------------------------------------------------- |
+| Site            | [Astro](https://astro.build), gerado como site estático                                                     |
+| Conteúdo        | Content Collections com validação de schema                                                                 |
+| Painel          | [Sveltia CMS](https://github.com/sveltia/sveltia-cms), baseado em Git                                       |
 | Login do painel | [`sveltia-cms-auth`](https://github.com/sveltia/sveltia-cms-auth) em um Cloudflare Worker (OAuth do GitHub) |
-| Hospedagem | Cloudflare Workers com static assets |
-| Testes | [Vitest](https://vitest.dev) e Container API do Astro |
+| Hospedagem      | Cloudflare Workers com static assets                                                                        |
+| Testes          | [Vitest](https://vitest.dev) e Container API do Astro                                                       |
 
 ## Rodando localmente
 
@@ -117,17 +120,17 @@ O projeto vem pronto com uma loja de demonstração, a **Doceria Exemplo**, com
 produtos, categorias e um cupom. A identidade de cada loja fica concentrada em
 poucos arquivos:
 
-| Arquivo | O que define |
-|---|---|
-| `src/config/site.ts` | Nome, slogan, descrição, WhatsApp, logo, imagem de compartilhamento, título da mensagem e prefixo do pedido, e o crédito do desenvolvedor no rodapé (que pode ser desligado) |
-| `src/styles/theme.css` | Tema padrão: cores (modos claro e escuro e cores das categorias), fontes, tamanhos de texto, bordas, sombras e animações |
-| `src/styles/theme-confeitaria.css` | Tema alternativo pronto, com outra paleta e outras fontes |
-| `src/config/theme.ts` | Tema ativo, fontes carregadas e cor da barra do navegador |
-| `astro.config.mjs` | Endereço do site |
-| `public/admin/config.yml` | Repositório e login do painel |
-| `wrangler.jsonc` | Nome do projeto na Cloudflare |
-| `src/content/` | Produtos, categorias (com cor), cupom e configurações: entrega, aviso de fornada, textos das páginas Sobre e Contato, e rodapé (horário e redes sociais) |
-| `public/` | Logo, ícone, imagem de compartilhamento e ilustrações de exemplo |
+| Arquivo                            | O que define                                                                                                                                                                 |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/config/site.ts`               | Nome, slogan, descrição, WhatsApp, logo, imagem de compartilhamento, título da mensagem e prefixo do pedido, e o crédito do desenvolvedor no rodapé (que pode ser desligado) |
+| `src/styles/theme.css`             | Tema padrão: cores (modos claro e escuro e cores das categorias), fontes, tamanhos de texto, bordas, sombras e animações                                                     |
+| `src/styles/theme-confeitaria.css` | Tema alternativo pronto, com outra paleta e outras fontes                                                                                                                    |
+| `src/config/theme.ts`              | Tema ativo, fontes carregadas e cor da barra do navegador                                                                                                                    |
+| `astro.config.mjs`                 | Endereço do site                                                                                                                                                             |
+| `public/admin/config.yml`          | Repositório e login do painel                                                                                                                                                |
+| `wrangler.jsonc`                   | Nome do projeto na Cloudflare                                                                                                                                                |
+| `src/content/`                     | Produtos, categorias (com cor), cupom e configurações: entrega, aviso de fornada, textos das páginas Sobre e Contato, e rodapé (horário e redes sociais)                     |
+| `public/`                          | Logo, ícone, imagem de compartilhamento e ilustrações de exemplo                                                                                                             |
 
 Toda a aparência é definida por tokens de tema: trocar a identidade visual de
 uma loja não exige mexer nos componentes. Trocar de tema é mudar uma linha em
@@ -140,7 +143,7 @@ O passo a passo completo está em [README-TEMPLATE.md](README-TEMPLATE.md).
 ## Publicação
 
 1. Crie um repositório para a loja a partir deste projeto.
-2. Na Cloudflare, conecte o repositório em *Workers & Pages*, com `npm run build`
+2. Na Cloudflare, conecte o repositório em _Workers & Pages_, com `npm run build`
    como comando de build e `npx wrangler deploy` como comando de deploy.
 3. Publique o worker de login do painel e configure `GITHUB_CLIENT_ID`,
    `GITHUB_CLIENT_SECRET` (como secret) e `ALLOWED_DOMAINS`.
@@ -152,14 +155,14 @@ e a conta usada no painel só tem acesso ao repositório da própria loja.
 
 ## Documentação
 
-| Documento | Conteúdo |
-|---|---|
-| [Cupons, pedidos e entrega](docs/CUPONS-E-PEDIDOS.md) | Regras de cupom, número do pedido, entrega, retirada e aviso de fornada |
-| [Páginas institucionais](docs/PAGINAS-INSTITUCIONAIS.md) | Páginas Sobre e Contato, rodapé e crédito do desenvolvedor |
-| [Logo e compartilhamento](docs/LOGO.md) | Como trocar o logo, o ícone e a imagem de preview do link |
-| [Testes](docs/TESTES.md) | O que os testes cobrem e como rodá-los |
-| [Histórico de correções](docs/BUGS-E-CORRECOES.md) | Problemas encontrados em uso e como foram resolvidos |
-| [Changelog](CHANGELOG.md) | Novidades de cada versão |
+| Documento                                                | Conteúdo                                                                |
+| -------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [Cupons, pedidos e entrega](docs/CUPONS-E-PEDIDOS.md)    | Regras de cupom, número do pedido, entrega, retirada e aviso de fornada |
+| [Páginas institucionais](docs/PAGINAS-INSTITUCIONAIS.md) | Páginas Sobre e Contato, rodapé e crédito do desenvolvedor              |
+| [Logo e compartilhamento](docs/LOGO.md)                  | Como trocar o logo, o ícone e a imagem de preview do link               |
+| [Testes](docs/TESTES.md)                                 | O que os testes cobrem e como rodá-los                                  |
+| [Histórico de correções](docs/BUGS-E-CORRECOES.md)       | Problemas encontrados em uso e como foram resolvidos                    |
+| [Changelog](CHANGELOG.md)                                | Novidades de cada versão                                                |
 
 ## Autor
 

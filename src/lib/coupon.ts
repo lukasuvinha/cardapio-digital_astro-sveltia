@@ -36,8 +36,7 @@ const norm = (s: string) => (s || '').trim().toUpperCase();
 
 /** Calcula o desconto em reais para um cupom sobre um subtotal. */
 export function computeDesconto(coupon: Coupon, subtotal: number): number {
-  const bruto =
-    coupon.tipo === 'percentual' ? subtotal * (coupon.valor / 100) : coupon.valor;
+  const bruto = coupon.tipo === 'percentual' ? subtotal * (coupon.valor / 100) : coupon.valor;
   // nunca menor que 0 nem maior que o proprio subtotal
   return round2(Math.max(0, Math.min(bruto, subtotal)));
 }

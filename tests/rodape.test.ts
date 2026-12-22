@@ -29,18 +29,26 @@ describe('horario de pedidos (texto fixo, dias e horas escolhidos no menu)', () 
   });
 
   it('meia hora aparece como "9h30"', () => {
-    expect(textoHorario({ ...ter_sab, hora_inicio: '09:30', hora_fim: '17:30' })).toBe('Pedidos de terça a sábado, das 9h30 às 17h30');
+    expect(textoHorario({ ...ter_sab, hora_inicio: '09:30', hora_fim: '17:30' })).toBe(
+      'Pedidos de terça a sábado, das 9h30 às 17h30',
+    );
   });
 
   it('mesmo dia no inicio e no fim: "Pedidos às terças" / "aos sábados"', () => {
     expect(textoHorario({ ...ter_sab, dia_fim: 'terca' })).toBe('Pedidos às terças, das 9h às 18h');
     // sabado e domingo sao masculinos: "aos"
-    expect(textoHorario({ ...ter_sab, dia_inicio: 'sabado', dia_fim: 'sabado' })).toBe('Pedidos aos sábados, das 9h às 18h');
-    expect(textoHorario({ ...ter_sab, dia_inicio: 'domingo', dia_fim: 'domingo' })).toBe('Pedidos aos domingos, das 9h às 18h');
+    expect(textoHorario({ ...ter_sab, dia_inicio: 'sabado', dia_fim: 'sabado' })).toBe(
+      'Pedidos aos sábados, das 9h às 18h',
+    );
+    expect(textoHorario({ ...ter_sab, dia_inicio: 'domingo', dia_fim: 'domingo' })).toBe(
+      'Pedidos aos domingos, das 9h às 18h',
+    );
   });
 
   it('de segunda a domingo: "Pedidos todos os dias"', () => {
-    expect(textoHorario({ ...ter_sab, dia_inicio: 'segunda', dia_fim: 'domingo' })).toBe('Pedidos todos os dias, das 9h às 18h');
+    expect(textoHorario({ ...ter_sab, dia_inicio: 'segunda', dia_fim: 'domingo' })).toBe(
+      'Pedidos todos os dias, das 9h às 18h',
+    );
   });
 
   it('dia ou hora faltando/invalidos: sem texto (a linha nao aparece)', () => {
@@ -141,7 +149,9 @@ describe('rodape.json de exemplo', () => {
 
 describe('CMS (public/admin/config.yml) — Configuracoes -> Rodape', () => {
   const config = load(readFileSync(join(process.cwd(), 'public/admin/config.yml'), 'utf8')) as any;
-  const rodape = config.collections.find((c: any) => c.name === 'configuracoes').files.find((f: any) => f.name === 'rodape');
+  const rodape = config.collections
+    .find((c: any) => c.name === 'configuracoes')
+    .files.find((f: any) => f.name === 'rodape');
   const campo = (n: string) => rodape.fields.find((f: any) => f.name === n);
 
   it('horario: chave liga/desliga e quatro menus (dias e horas), sem texto livre', () => {
@@ -158,7 +168,12 @@ describe('CMS (public/admin/config.yml) — Configuracoes -> Rodape', () => {
       for (const o of campo(n).options) expect(o.label).toBe(formatarHora(o.value));
     }
     // valores padrao montam um texto valido
-    const padrao = { dia_inicio: campo('dia_inicio').default, dia_fim: campo('dia_fim').default, hora_inicio: campo('hora_inicio').default, hora_fim: campo('hora_fim').default };
+    const padrao = {
+      dia_inicio: campo('dia_inicio').default,
+      dia_fim: campo('dia_fim').default,
+      hora_inicio: campo('hora_inicio').default,
+      hora_fim: campo('hora_fim').default,
+    };
     expect(textoHorario(padrao)).toBe('Pedidos de terça a sábado, das 9h às 18h');
   });
 

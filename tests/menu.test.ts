@@ -92,9 +92,7 @@ describe('produtosVisiveis (esconder do cardápio)', () => {
   });
 
   it('produto escondido E indisponivel tambem some (escondido tem prioridade)', () => {
-    const lista: Product[] = [
-      { id: 'p1', nome: 'A', preco: 1, categoria: 'X', disponivel: false, escondido: true },
-    ];
+    const lista: Product[] = [{ id: 'p1', nome: 'A', preco: 1, categoria: 'X', disponivel: false, escondido: true }];
     expect(produtosVisiveis(lista)).toEqual([]);
   });
 

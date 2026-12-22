@@ -27,8 +27,10 @@ const { redes } = await getRodape();
 // icones de traco de cada item de "Como encomendar"
 const ICONES: Record<string, string> = {
   antecedencia: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
-  regiao_entrega: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>',
-  retirada: '<path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+  regiao_entrega:
+    '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>',
+  retirada:
+    '<path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
   pagamento: '<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 14.5h4"/>',
 };
 ---
@@ -54,26 +56,36 @@ const ICONES: Record<string, string> = {
           Agora sao as redes cadastradas no CMS, as mesmas do rodape. */}
     </div>
 
-    {
-      comoEncomendar.length > 0 && (
-        <section class="cd-page__card cd-encomendar" aria-labelledby="cd-encomendar-titulo">
-          <h2 class="cd-encomendar__titulo" id="cd-encomendar-titulo">Como encomendar</h2>
-          <ul class="cd-encomendar__lista">
-            {comoEncomendar.map((item) => (
-              <li class="cd-encomendar__item">
-                <span class="cd-encomendar__icone" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={ICONES[item.chave]} />
-                </span>
-                <span class="cd-encomendar__texto">
-                  <strong>{item.titulo}</strong>
-                  <span>{item.texto}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    {comoEncomendar.length > 0 && (
+      <section class="cd-page__card cd-encomendar" aria-labelledby="cd-encomendar-titulo">
+        <h2 class="cd-encomendar__titulo" id="cd-encomendar-titulo">
+          Como encomendar
+        </h2>
+        <ul class="cd-encomendar__lista">
+          {comoEncomendar.map((item) => (
+            <li class="cd-encomendar__item">
+              <span class="cd-encomendar__icone" aria-hidden="true">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  set:html={ICONES[item.chave]}
+                />
+              </span>
+              <span class="cd-encomendar__texto">
+                <strong>{item.titulo}</strong>
+                <span>{item.texto}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     {/* ---- DESATIVADO: link discreto para a pagina /desenvolvedor. O credito
         do desenvolvedor agora fica no rodape ("Site feito por ...", ver

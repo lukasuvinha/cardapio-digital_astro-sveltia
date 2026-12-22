@@ -20,6 +20,7 @@ imagem **no build**. Se qualquer imagem não resolvesse (caminho, formato estran
 HEIC de iPhone etc.), o `image()` **falha o build inteiro** — e o site saía do ar.
 
 **Correção:**
+
 - A foto virou uma **string de URL pública** (`/uploads/foo.webp`), servida direto
   de `/public`. O build **nunca** processa a imagem, então um upload ruim não tem
   como quebrar o deploy.
@@ -66,6 +67,7 @@ cupom.
 
 **Blindagem (defesa em profundidade):** como só dá para testar em produção, o código
 tolera qualquer forma que o CMS venha a gravar a data:
+
 - `cupom-schema` normaliza a validade para os 10 primeiros caracteres
   (`YYYY-MM-DD`), seja `Date`, string ISO com horário/fuso, ou já pronta.
 - `coupon.isExpired` usa só a parte da data.

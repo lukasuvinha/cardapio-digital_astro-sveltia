@@ -22,24 +22,34 @@ import { DEV_NAME, DEV_GITHUB_URL, DEV_LINKEDIN_URL, SITE_NAME } from '../config
 // docs/PAGINAS-INSTITUCIONAIS.md.
 ---
 
-<BaseLayout
-  title={`Desenvolvedor · ${SITE_NAME}`}
-  description={`Quem desenvolveu o cardápio digital da ${SITE_NAME}.`}
->
+<BaseLayout title={`Desenvolvedor · ${SITE_NAME}`} description={`Quem desenvolveu o cardápio digital da ${SITE_NAME}.`}>
   <Header />
 
   <PageHero eyebrow="Desenvolvimento" title={DEV_NAME} subtitle="Criação e desenvolvimento deste cardápio digital." />
 
   <main class="cd-page cd-dev">
     <span class="cd-dev__badge" aria-hidden="true">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 3 12l5 6M16 6l5 6-5 6" /></svg>
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M8 6 3 12l5 6M16 6l5 6-5 6" />
+      </svg>
     </span>
     <div class="cd-dev__links">
       <ContactButton href={DEV_GITHUB_URL} label="GitHub" icon="github" external />
       <ContactButton href={DEV_LINKEDIN_URL} label="LinkedIn" icon="linkedin" external />
     </div>
 
-    <a class="cd-dev__back" href="/contato">‹ Voltar ao Contato</a>
+    <a class="cd-dev__back" href="/contato">
+      ‹ Voltar ao Contato
+    </a>
   </main>
 
   <Footer />

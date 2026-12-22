@@ -1,14 +1,7 @@
 // Store do carrinho no navegador: mantem o estado, persiste em localStorage e
 // avisa assinantes quando muda. A logica pura vem de ./cart-core.
 import type { Cart } from './cart-core';
-import {
-  addItem,
-  incItem,
-  decItem,
-  removeItem,
-  setQty,
-  totalCount,
-} from './cart-core';
+import { addItem, incItem, decItem, removeItem, setQty, totalCount } from './cart-core';
 
 const KEY = 'cd-cart';
 type Listener = (cart: Cart) => void;

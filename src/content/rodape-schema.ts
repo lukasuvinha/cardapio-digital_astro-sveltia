@@ -60,8 +60,9 @@ export function rotuloDia(dia: DiaSemana): string {
 }
 
 /** Horarios do menu do CMS: de meia em meia hora, "00:00" a "23:30". */
-export const HORAS: readonly string[] = Array.from({ length: 48 }, (_, i) =>
-  `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`,
+export const HORAS: readonly string[] = Array.from(
+  { length: 48 },
+  (_, i) => `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`,
 );
 
 /** "09:00" -> "9h"; "09:30" -> "9h30". Valor fora do formato -> ''. */

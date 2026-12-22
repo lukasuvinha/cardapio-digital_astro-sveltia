@@ -4,11 +4,11 @@ O site usa três arquivos de imagem da marca, todos em `public/`. Os caminhos
 do logo e da imagem de compartilhamento ficam em `src/config/site.ts`, junto
 com o resto da identidade da loja.
 
-| Arquivo (padrão) | Constante em `site.ts` | Onde aparece |
-|---|---|---|
-| `public/logo.svg` | `SITE_LOGO` | "Selo" redondo da página 404. (A confirmação do pedido mostra um check animado desde o redesign Material 3; a nota no `CartDrawer.astro` explica como voltar o logo para lá.) |
-| `public/og-image.png` | `SITE_OG_IMAGE` | Preview do link ao compartilhar (WhatsApp, Instagram, Facebook): `og:image` / `twitter:image` no `BaseLayout.astro`. |
-| `public/favicon.svg` | — (fixo no `BaseLayout.astro`) | Ícone da aba do navegador. |
+| Arquivo (padrão)      | Constante em `site.ts`         | Onde aparece                                                                                                                                                                  |
+| --------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `public/logo.svg`     | `SITE_LOGO`                    | "Selo" redondo da página 404. (A confirmação do pedido mostra um check animado desde o redesign Material 3; a nota no `CartDrawer.astro` explica como voltar o logo para lá.) |
+| `public/og-image.png` | `SITE_OG_IMAGE`                | Preview do link ao compartilhar (WhatsApp, Instagram, Facebook): `og:image` / `twitter:image` no `BaseLayout.astro`.                                                          |
+| `public/favicon.svg`  | — (fixo no `BaseLayout.astro`) | Ícone da aba do navegador.                                                                                                                                                    |
 
 O **nome da loja no cabeçalho** não é imagem: é o texto de `SITE_NAME`, com a
 fonte de títulos do tema (`--font-head` em `src/styles/theme.css`). Ao lado dele

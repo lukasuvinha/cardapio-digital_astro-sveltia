@@ -49,14 +49,14 @@ export function paragrafos(texto?: string): string[] {
 }
 
 /** Itens da secao "Como encomendar", na ordem de exibicao, sem os vazios. */
-export function itensComoEncomendar(c: Partial<ContatoPagina> | undefined): { chave: keyof ContatoPagina; titulo: string; texto: string }[] {
+export function itensComoEncomendar(
+  c: Partial<ContatoPagina> | undefined,
+): { chave: keyof ContatoPagina; titulo: string; texto: string }[] {
   const ordem: { chave: keyof ContatoPagina; titulo: string }[] = [
     { chave: 'antecedencia', titulo: 'Antecedência' },
     { chave: 'regiao_entrega', titulo: 'Região de entrega' },
     { chave: 'retirada', titulo: 'Retirada' },
     { chave: 'pagamento', titulo: 'Formas de pagamento' },
   ];
-  return ordem
-    .map(({ chave, titulo }) => ({ chave, titulo, texto: (c?.[chave] ?? '').trim() }))
-    .filter((i) => i.texto);
+  return ordem.map(({ chave, titulo }) => ({ chave, titulo, texto: (c?.[chave] ?? '').trim() })).filter((i) => i.texto);
 }

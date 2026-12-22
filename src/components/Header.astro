@@ -24,22 +24,40 @@ import { SITE_NAME, SITE_TAGLINE } from '../config/site';
 
   <div class="cd-header__actions">
     <nav class="cd-header__links" aria-label="Institucional">
-      <a class="cd-header__link cd-state" href="/sobre">Sobre</a>
-      <a class="cd-header__link cd-state" href="/contato">Contato</a>
+      <a class="cd-header__link cd-state" href="/sobre">
+        Sobre
+      </a>
+      <a class="cd-header__link cd-state" href="/contato">
+        Contato
+      </a>
     </nav>
 
     <ThemeToggle />
 
     <button class="cd-header__cart cd-state" type="button" data-open-cart aria-label="Abrir carrinho">
       <span class="cd-header__cart-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <circle cx="9" cy="20" r="1.4"></circle>
           <circle cx="18" cy="20" r="1.4"></circle>
           <path d="M2 3h3l2.6 12.4a1.8 1.8 0 0 0 1.8 1.4h8.4a1.8 1.8 0 0 0 1.8-1.4L21 7H6"></path>
         </svg>
-        <span class="cd-badge" data-cart-count hidden>0</span>
+        <span class="cd-badge" data-cart-count hidden>
+          0
+        </span>
       </span>
-      <span class="cd-header__cart-total" data-cart-subtotal-text>R$ 0,00</span>
+      <span class="cd-header__cart-total" data-cart-subtotal-text>
+        R$ 0,00
+      </span>
     </button>
   </div>
 </header>
@@ -67,7 +85,9 @@ import { SITE_NAME, SITE_TAGLINE } from '../config/site';
     padding: 12px 16px;
     background: var(--hero);
     color: var(--on-hero);
-    transition: box-shadow var(--dur-emph) var(--ease-emph), background-color var(--dur-emph) var(--ease-emph);
+    transition:
+      box-shadow var(--dur-emph) var(--ease-emph),
+      background-color var(--dur-emph) var(--ease-emph);
   }
   .cd-header.is-scrolled {
     box-shadow: var(--elev-1);

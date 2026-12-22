@@ -16,6 +16,7 @@ pelo painel antes de publicar a loja real.
 ### Validade: dia inteiro OU hora exata (opcional)
 
 No CMS, cada cupom tem:
+
 - **Validade** (data): por padrão o cupom vale até o **fim desse dia** (23:59:59).
 - **Hora de expiração (opcional)**: um campo de texto no formato `HH:MM`
   (ex.: `14:30`). Se preenchido, o cupom expira **naquele horário** do dia da
@@ -46,6 +47,7 @@ sem o desconto (nunca trava).
 
 **Limite importante:** como não há servidor, esse controle é **por navegador**.
 Ele impede o mesmo aparelho de reaplicar o cupom, mas **não** impede a pessoa de:
+
 - trocar de aparelho/navegador;
 - usar aba anônima;
 - limpar os dados do navegador.
@@ -93,15 +95,15 @@ outra ação. Essa regra fica em `src/lib/checkout-config.ts`
 
 ### Onde fica cada coisa
 
-| O quê | Arquivo |
-|---|---|
-| Valores configurados no painel (CMS) | `src/content/configuracoes/entrega.json` |
-| Campos do painel (liga/desliga + taxa) | `public/admin/config.yml`, collection "configuracoes" → arquivo "entrega" |
-| Schema (validação dos valores) | `src/content/configuracoes-schema.ts` |
-| Regra "nunca as duas desligadas" | `src/lib/checkout-config.ts` |
-| Leitura em build time | `src/data/checkout-config.ts` |
-| Seletor no carrinho + soma da taxa ao total | `src/components/CartDrawer.astro` |
-| Linha da taxa na mensagem do WhatsApp | `src/lib/whatsapp.ts` |
+| O quê                                       | Arquivo                                                                   |
+| ------------------------------------------- | ------------------------------------------------------------------------- |
+| Valores configurados no painel (CMS)        | `src/content/configuracoes/entrega.json`                                  |
+| Campos do painel (liga/desliga + taxa)      | `public/admin/config.yml`, collection "configuracoes" → arquivo "entrega" |
+| Schema (validação dos valores)              | `src/content/configuracoes-schema.ts`                                     |
+| Regra "nunca as duas desligadas"            | `src/lib/checkout-config.ts`                                              |
+| Leitura em build time                       | `src/data/checkout-config.ts`                                             |
+| Seletor no carrinho + soma da taxa ao total | `src/components/CartDrawer.astro`                                         |
+| Linha da taxa na mensagem do WhatsApp       | `src/lib/whatsapp.ts`                                                     |
 
 ## Próxima fornada
 
@@ -140,15 +142,15 @@ código:
 
 ### Onde fica cada coisa
 
-| O quê | Arquivo |
-|---|---|
-| Valores configurados no painel (CMS) | `src/content/configuracoes/fornada.json` |
-| Campos do painel (chave geral + modo + data + hora) | `public/admin/config.yml`, collection "configuracoes" → arquivo "fornada" |
-| Schema (validação dos valores) | `src/content/fornada-schema.ts` |
-| Lógica de qual texto mostrar (e o fallback "sem data → aviso genérico") | `src/lib/fornada-banner.ts` |
-| Leitura em build time | `src/data/fornada.ts` |
-| Componente do banner | `src/components/FornadaBanner.astro` |
-| Onde o banner aparece no site | `src/pages/index.astro`, dentro do bloco do topo (`<PageHero>`) |
+| O quê                                                                   | Arquivo                                                                   |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Valores configurados no painel (CMS)                                    | `src/content/configuracoes/fornada.json`                                  |
+| Campos do painel (chave geral + modo + data + hora)                     | `public/admin/config.yml`, collection "configuracoes" → arquivo "fornada" |
+| Schema (validação dos valores)                                          | `src/content/fornada-schema.ts`                                           |
+| Lógica de qual texto mostrar (e o fallback "sem data → aviso genérico") | `src/lib/fornada-banner.ts`                                               |
+| Leitura em build time                                                   | `src/data/fornada.ts`                                                     |
+| Componente do banner                                                    | `src/components/FornadaBanner.astro`                                      |
+| Onde o banner aparece no site                                           | `src/pages/index.astro`, dentro do bloco do topo (`<PageHero>`)           |
 
 ## Número do pedido (ex.: DE4821)
 
@@ -231,6 +233,7 @@ Passo a passo (pelo GitHub, sem precisar instalar nada):
 
 O caminho natural, mantendo o site estático, seria uma pequena função serverless
 (ex.: um Cloudflare Worker com KV/D1) que:
+
 - valida e "queima" o cupom no momento do pedido (uso único de verdade);
 - entrega o próximo número de pedido global (aí sim faria sentido reativar a
   numeração sequencial de `src/lib/order-number.ts`).

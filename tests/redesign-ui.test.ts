@@ -13,7 +13,14 @@ import CartDrawer from '../src/components/CartDrawer.astro';
 import PageHero from '../src/components/PageHero.astro';
 import type { Product } from '../src/data/menu-helpers';
 
-const disponivel: Product = { id: 'b1', nome: 'Brownie', preco: 12, categoria: 'Brownie', disponivel: true, foto: '/img/b.webp' };
+const disponivel: Product = {
+  id: 'b1',
+  nome: 'Brownie',
+  preco: 12,
+  categoria: 'Brownie',
+  disponivel: true,
+  foto: '/img/b.webp',
+};
 const esgotado: Product = { ...disponivel, id: 'b2', nome: 'Cookie', disponivel: false };
 
 async function render(c: any, props: Record<string, unknown> = {}) {
@@ -144,6 +151,8 @@ describe('CSS global', () => {
   it('respeita prefers-reduced-motion', () => {
     const css = readFileSync(join(process.cwd(), 'src/styles/global.css'), 'utf8');
     expect(css).toContain('@media (prefers-reduced-motion: reduce)');
-    expect(readFileSync(join(process.cwd(), 'src/styles/theme.css'), 'utf8')).toMatch(/prefers-reduced-motion[\s\S]*--stagger:\s*0ms/);
+    expect(readFileSync(join(process.cwd(), 'src/styles/theme.css'), 'utf8')).toMatch(
+      /prefers-reduced-motion[\s\S]*--stagger:\s*0ms/,
+    );
   });
 });

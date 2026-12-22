@@ -1,10 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  buildOrderMessage,
-  buildWhatsappUrl,
-  generateOrderId,
-  type Order,
-} from '../src/lib/whatsapp';
+import { buildOrderMessage, buildWhatsappUrl, generateOrderId, type Order } from '../src/lib/whatsapp';
 import type { CartLine } from '../src/lib/cart-core';
 import { ORDER_PREFIX, WHATSAPP_ORDER_TITLE } from '../src/config/site';
 

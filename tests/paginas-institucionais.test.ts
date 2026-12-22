@@ -12,19 +12,8 @@ import Sobre from '../src/pages/sobre.astro';
 import Contato from '../src/pages/contato.astro';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import {
-  WHATSAPP_NUMBER,
-  DEV_NAME,
-  DEV_URL,
-  DEV_CREDIT_ENABLED,
-  SITE_NAME,
-} from '../src/config/site';
-import {
-  sobrePaginaSchema,
-  contatoPaginaSchema,
-  paragrafos,
-  itensComoEncomendar,
-} from '../src/content/paginas-schema';
+import { WHATSAPP_NUMBER, DEV_NAME, DEV_URL, DEV_CREDIT_ENABLED, SITE_NAME } from '../src/config/site';
+import { sobrePaginaSchema, contatoPaginaSchema, paragrafos, itensComoEncomendar } from '../src/content/paginas-schema';
 
 const json = (p: string) => JSON.parse(readFileSync(join(process.cwd(), p), 'utf8'));
 
@@ -83,7 +72,11 @@ describe('Footer — contato, horario e credito', () => {
       expect(html).not.toContain('Site feito por');
       return;
     }
-    expect(html).toMatch(new RegExp(`<a[^>]*href="${DEV_URL}"[^>]*target="_blank"[^>]*rel="nofollow noopener"[^>]*>\\s*Site feito por ${DEV_NAME}\\s*</a>`));
+    expect(html).toMatch(
+      new RegExp(
+        `<a[^>]*href="${DEV_URL}"[^>]*target="_blank"[^>]*rel="nofollow noopener"[^>]*>\\s*Site feito por ${DEV_NAME}\\s*</a>`,
+      ),
+    );
   });
 
   it('linha de base: "© {ano} {SITE_NAME}" e o credito, separados da faixa principal', async () => {
@@ -167,7 +160,11 @@ describe('Página Sobre', () => {
   });
 
   it('campos vazios do CMS viram undefined (somem da pagina)', () => {
-    expect(sobrePaginaSchema.parse({ foto: '', texto: '  ', chamada: '' })).toEqual({ foto: undefined, texto: undefined, chamada: undefined });
+    expect(sobrePaginaSchema.parse({ foto: '', texto: '  ', chamada: '' })).toEqual({
+      foto: undefined,
+      texto: undefined,
+      chamada: undefined,
+    });
   });
 });
 
@@ -175,7 +172,9 @@ describe('Página Contato', () => {
   it('botão principal do WhatsApp (cor --ok) usa o número configurado', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(Contato, {});
-    expect(html).toMatch(new RegExp(`<a[^>]*class="cd-btn cd-btn--ok[^"]*"[^>]*href="https://wa.me/${WHATSAPP_NUMBER}"`));
+    expect(html).toMatch(
+      new RegExp(`<a[^>]*class="cd-btn cd-btn--ok[^"]*"[^>]*href="https://wa.me/${WHATSAPP_NUMBER}"`),
+    );
     expect(html).toContain('WhatsApp');
   });
 
@@ -193,11 +192,18 @@ describe('Página Contato', () => {
 
   it('o contato.json de exemplo preenche os quatro itens de "Como encomendar", na ordem', () => {
     const itens = itensComoEncomendar(contatoPaginaSchema.parse(json('src/content/configuracoes/contato.json')));
-    expect(itens.map((i) => i.titulo)).toEqual(['Antecedência', 'Região de entrega', 'Retirada', 'Formas de pagamento']);
+    expect(itens.map((i) => i.titulo)).toEqual([
+      'Antecedência',
+      'Região de entrega',
+      'Retirada',
+      'Formas de pagamento',
+    ]);
   });
 
   it('itens vazios somem individualmente', () => {
-    const itens = itensComoEncomendar(contatoPaginaSchema.parse({ antecedencia: '2 dias', regiao_entrega: '', pagamento: 'Pix' }));
+    const itens = itensComoEncomendar(
+      contatoPaginaSchema.parse({ antecedencia: '2 dias', regiao_entrega: '', pagamento: 'Pix' }),
+    );
     expect(itens.map((i) => i.chave)).toEqual(['antecedencia', 'pagamento']);
     expect(itensComoEncomendar(undefined)).toEqual([]);
   });

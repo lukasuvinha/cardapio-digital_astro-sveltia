@@ -22,7 +22,9 @@ describe('1. pagina nao "salta" ao abrir carrinho/detalhe (trava por compensacao
     expect(m).toContain('body.style.paddingRight');
     expect(m).toContain("'--cd-scrollbar'");
     // ao destravar, tudo sai junto
-    expect(m).toMatch(/removeProperty\('overflow'\);\s*html\.style\.removeProperty\('--cd-scrollbar'\);\s*body\.style\.removeProperty\('padding-right'\)/);
+    expect(m).toMatch(
+      /removeProperty\('overflow'\);\s*html\.style\.removeProperty\('--cd-scrollbar'\);\s*body\.style\.removeProperty\('padding-right'\)/,
+    );
   });
 
   it('o body nao recebe overflow: hidden (quebraria o header sticky com o painel aberto)', () => {
@@ -31,7 +33,8 @@ describe('1. pagina nao "salta" ao abrir carrinho/detalhe (trava por compensacao
 
   it('o drawer usa --sheet-inset nas bordas e na largura (sem --cd-gutter)', () => {
     const drawer = css('src/components/CartDrawer.astro');
-    for (const lado of ['top', 'right', 'bottom']) expect(drawer).toMatch(new RegExp(`${lado}:\\s*var\\(--sheet-inset\\);`));
+    for (const lado of ['top', 'right', 'bottom'])
+      expect(drawer).toMatch(new RegExp(`${lado}:\\s*var\\(--sheet-inset\\);`));
     expect(drawer).toContain('width: min(460px, calc(100vw - 2 * var(--sheet-inset)));');
     expect(drawer).not.toContain('--cd-gutter');
   });
@@ -47,7 +50,9 @@ describe('1. pagina nao "salta" ao abrir carrinho/detalhe (trava por compensacao
 describe('2. FAB preso acima do rodape so com CSS', () => {
   it('FAB e snackbar ficam em trilhos sticky de altura 0, renderizados logo antes do <footer>', () => {
     const rail = css('src/components/CartRail.astro');
-    expect(rail).toMatch(/\.cd-rail\s*{[^}]*position:\s*sticky;[^}]*bottom:\s*env\(safe-area-inset-bottom\);[^}]*height:\s*0;/);
+    expect(rail).toMatch(
+      /\.cd-rail\s*{[^}]*position:\s*sticky;[^}]*bottom:\s*env\(safe-area-inset-bottom\);[^}]*height:\s*0;/,
+    );
     expect(ler('src/components/CartRail.astro')).toContain('data-fab');
     expect(ler('src/components/CartRail.astro')).toContain('<Snackbar />');
     const footer = ler('src/components/Footer.astro');
@@ -65,7 +70,10 @@ describe('2. FAB preso acima do rodape so com CSS', () => {
 
   it('o listener de scroll do --fab-lift ficou so como comentario', () => {
     const drawer = ler('src/components/CartDrawer.astro');
-    const ativo = drawer.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
+    const ativo = drawer
+      .split('\n')
+      .filter((l) => !l.trim().startsWith('//'))
+      .join('\n');
     expect(ativo).not.toContain('--fab-lift');
     expect(ativo).not.toMatch(/addEventListener\('scroll'/);
   });
@@ -74,7 +82,9 @@ describe('2. FAB preso acima do rodape so com CSS', () => {
 describe('3b. abertura fluida dos paineis', () => {
   it('modal.open usa dois requestAnimationFrame antes de data-open e foca so no fim da transicao', () => {
     const m = ler('src/lib/modal.ts');
-    expect(m).toMatch(/requestAnimationFrame\(\(\) => \{\s*requestAnimationFrame\(\(\) => \{[\s\S]*?root\.dataset\.open = 'true'/);
+    expect(m).toMatch(
+      /requestAnimationFrame\(\(\) => \{\s*requestAnimationFrame\(\(\) => \{[\s\S]*?root\.dataset\.open = 'true'/,
+    );
     expect(m).toContain("addEventListener('transitionend'");
     expect(m).toContain('LIMITE_ANIMACAO_MS');
     expect(m).toContain('focus({ preventScroll: true })');
@@ -96,13 +106,25 @@ describe('3b. abertura fluida dos paineis', () => {
     for (const p of ['src/components/CartDrawer.astro', 'src/components/ProductSheet.astro']) {
       for (const m of css(p).matchAll(/transition:\s*([^;]+);/g)) {
         const props = m[1].split(',').map((t) => t.trim().split(/\s+/)[0]);
-        for (const prop of props) expect(['transform', 'opacity', 'visibility', 'none', 'background-color', 'color', 'width', 'border-radius']).toContain(prop);
+        for (const prop of props)
+          expect([
+            'transform',
+            'opacity',
+            'visibility',
+            'none',
+            'background-color',
+            'color',
+            'width',
+            'border-radius',
+          ]).toContain(prop);
       }
       // painel e fundo: so transform/opacity
       const c = css(p);
       for (const bloco of c.match(/\.cd-(cart|sheet)__(panel|scrim)\s*{[^}]*}/g) ?? []) {
         const t = bloco.match(/transition:\s*([^;]+);/);
-        if (t) for (const prop of t[1].split(',').map((x) => x.trim().split(/\s+/)[0])) expect(['transform', 'opacity']).toContain(prop);
+        if (t)
+          for (const prop of t[1].split(',').map((x) => x.trim().split(/\s+/)[0]))
+            expect(['transform', 'opacity']).toContain(prop);
       }
     }
   });
@@ -115,7 +137,9 @@ describe('3b. abertura fluida dos paineis', () => {
   });
 
   it('sem realce de toque em links e clicaveis dos cards', () => {
-    expect(css('src/styles/global.css')).toMatch(/:where\(\s*a,[^)]*\[data-open-detail\][^)]*\)\s*{\s*-webkit-tap-highlight-color:\s*transparent/);
+    expect(css('src/styles/global.css')).toMatch(
+      /:where\(\s*a,[^)]*\[data-open-detail\][^)]*\)\s*{\s*-webkit-tap-highlight-color:\s*transparent/,
+    );
   });
 });
 
@@ -132,7 +156,9 @@ describe('3. arrastar para fechar', () => {
     const sheet = css('src/components/ProductSheet.astro');
     expect(sheet).toMatch(/\.cd-sheet__grab\s*{[^}]*height:\s*48px[^}]*touch-action:\s*none/);
     expect(sheet).toMatch(/\.cd-sheet__handle,\s*\.cd-sheet__grab\s*{\s*display:\s*none/);
-    expect(css('src/components/CartDrawer.astro')).toMatch(/\.cd-cart__handle,\s*\.cd-cart__bar\s*{[^}]*touch-action:\s*none/);
+    expect(css('src/components/CartDrawer.astro')).toMatch(
+      /\.cd-cart__handle,\s*\.cd-cart__bar\s*{[^}]*touch-action:\s*none/,
+    );
   });
 
   it('usa Pointer Events', () => {
@@ -145,7 +171,9 @@ describe('4. troca de tema uniforme', () => {
   it('global.css zera as transicoes durante a troca e define o cross-fade de 300ms', () => {
     const g = css('src/styles/global.css');
     expect(g).toMatch(/\.cd-theme-switching \*[^{]*{[^}]*transition:\s*none !important/);
-    expect(g).toMatch(/::view-transition-old\(root\),\s*::view-transition-new\(root\)\s*{[^}]*animation-duration:\s*300ms[^}]*var\(--ease-emph\)/);
+    expect(g).toMatch(
+      /::view-transition-old\(root\),\s*::view-transition-new\(root\)\s*{[^}]*animation-duration:\s*300ms[^}]*var\(--ease-emph\)/,
+    );
   });
 
   it('o body nao tem mais transicao de cor propria', () => {
@@ -159,7 +187,9 @@ describe('4. troca de tema uniforme', () => {
     const t = ler('src/lib/theme.ts');
     expect(t).toContain('startViewTransition');
     expect(t).toContain("matchMedia('(prefers-reduced-motion: reduce)')");
-    expect(t).toMatch(/requestAnimationFrame\(\(\) => \{\s*requestAnimationFrame\(\(\) => html\.classList\.remove\('cd-theme-switching'\)\)/);
+    expect(t).toMatch(
+      /requestAnimationFrame\(\(\) => \{\s*requestAnimationFrame\(\(\) => html\.classList\.remove\('cd-theme-switching'\)\)/,
+    );
     expect(t).toContain('meta[name="theme-color"]');
   });
 });

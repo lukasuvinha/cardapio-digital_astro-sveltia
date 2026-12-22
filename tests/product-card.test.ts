@@ -6,14 +6,26 @@ import ProductImage from '../src/components/ProductImage.astro';
 import type { Product } from '../src/data/menu-helpers';
 
 const comFoto: Product = {
-  id: 'p1', nome: 'Brownie', preco: 14, categoria: 'Brownie', disponivel: true,
+  id: 'p1',
+  nome: 'Brownie',
+  preco: 14,
+  categoria: 'Brownie',
+  disponivel: true,
   foto: '/uploads/brownie.webp',
 };
 const semFoto: Product = {
-  id: 'p4', nome: 'Brigadeiro de Pistache', preco: 6, categoria: 'Brigadeiro', disponivel: true,
+  id: 'p4',
+  nome: 'Brigadeiro de Pistache',
+  preco: 6,
+  categoria: 'Brigadeiro',
+  disponivel: true,
 };
 const fotoIncompativel: Product = {
-  id: 'p9', nome: 'Foto HEIC', preco: 9, categoria: 'Cookies', disponivel: true,
+  id: 'p9',
+  nome: 'Foto HEIC',
+  preco: 9,
+  categoria: 'Cookies',
+  disponivel: true,
   foto: '/uploads/foto.heic',
 };
 

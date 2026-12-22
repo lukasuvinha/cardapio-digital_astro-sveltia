@@ -46,9 +46,7 @@ describe('public/admin/config.yml — parse e estrutura', () => {
   });
 
   it('validade do cupom usa datetime + type: date (forma suportada)', () => {
-    const validade = fieldsOf(bySame(config.collections, 'cupons')).find(
-      (f) => f.name === 'validade',
-    );
+    const validade = fieldsOf(bySame(config.collections, 'cupons')).find((f) => f.name === 'validade');
     expect(validade).toBeTruthy();
     expect(validade.widget).toBe('datetime');
     expect(validade.type).toBe('date');
@@ -62,17 +60,13 @@ describe('public/admin/config.yml — parse e estrutura', () => {
   });
 
   it('categoria do produto e um relation para a collection categorias', () => {
-    const categoria = fieldsOf(bySame(config.collections, 'produtos')).find(
-      (f) => f.name === 'categoria',
-    );
+    const categoria = fieldsOf(bySame(config.collections, 'produtos')).find((f) => f.name === 'categoria');
     expect(categoria.widget).toBe('relation');
     expect(categoria.collection).toBe('categorias');
   });
 
   it('produto tem o campo "escondido" (Esconder do Cardápio; boolean, padrao false)', () => {
-    const escondido = fieldsOf(bySame(config.collections, 'produtos')).find(
-      (f) => f.name === 'escondido',
-    );
+    const escondido = fieldsOf(bySame(config.collections, 'produtos')).find((f) => f.name === 'escondido');
     expect(escondido).toBeTruthy();
     expect(escondido.widget).toBe('boolean');
     expect(escondido.default).toBe(false);

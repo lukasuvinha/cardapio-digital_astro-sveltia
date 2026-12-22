@@ -79,6 +79,12 @@ describe('velocidadeFinal', () => {
   });
 
   it('pausa longa no fim: usa as duas ultimas amostras (quase parado)', () => {
-    expect(velocidadeFinal([{ y: 0, t: 0 }, { y: 300, t: 100 }, { y: 302, t: 600 }])).toBeCloseTo(2 / 500);
+    expect(
+      velocidadeFinal([
+        { y: 0, t: 0 },
+        { y: 300, t: 100 },
+        { y: 302, t: 600 },
+      ]),
+    ).toBeCloseTo(2 / 500);
   });
 });

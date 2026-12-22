@@ -55,21 +55,41 @@ function rodarScript({
 } = {}) {
   const attrs: Record<string, string> = {};
   const metas = [
-    { dataset: { light: '#claro', dark: '#escuro' }, content: '', setAttribute(_: string, v: string) { this.content = v; } },
+    {
+      dataset: { light: '#claro', dark: '#escuro' },
+      content: '',
+      setAttribute(_: string, v: string) {
+        this.content = v;
+      },
+    },
   ];
   const storage = (dados: Record<string, string>) => ({
     getItem: (k: string) => (k in dados ? dados[k] : null),
-    setItem: (k: string, v: string) => { dados[k] = String(v); },
-    removeItem: (k: string) => { delete dados[k]; },
+    setItem: (k: string, v: string) => {
+      dados[k] = String(v);
+    },
+    removeItem: (k: string) => {
+      delete dados[k];
+    },
   });
   const window = { matchMedia: () => ({ matches: sistemaEscuro }) };
   const document = {
-    documentElement: { setAttribute: (k: string, v: string) => { attrs[k] = v; } },
+    documentElement: {
+      setAttribute: (k: string, v: string) => {
+        attrs[k] = v;
+      },
+    },
     querySelectorAll: () => metas,
   };
-  new Function('window', 'document', 'location', 'localStorage', 'sessionStorage', 'URLSearchParams', SCRIPT_TEMA_INICIAL)(
-    window, document, { search }, storage(local), storage(sessao), URLSearchParams,
-  );
+  new Function(
+    'window',
+    'document',
+    'location',
+    'localStorage',
+    'sessionStorage',
+    'URLSearchParams',
+    SCRIPT_TEMA_INICIAL,
+  )(window, document, { search }, storage(local), storage(sessao), URLSearchParams);
   return { tema: attrs['data-theme'], meta: metas[0].content, local, sessao };
 }
 

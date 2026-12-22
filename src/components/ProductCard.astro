@@ -47,22 +47,30 @@ const catSlug = slugify(product.categoria);
     <span class="cd-card__price">{formatPrice(product.preco)}</span>
   </a>
 
-  {
-    product.disponivel && (
-      <button
-        class="cd-card__add cd-state"
-        type="button"
-        data-add-to-cart={product.id}
-        data-nome={product.nome}
-        aria-label={`Adicionar ${product.nome} ao carrinho`}
+  {product.disponivel && (
+    <button
+      class="cd-card__add cd-state"
+      type="button"
+      data-add-to-cart={product.id}
+      data-nome={product.nome}
+      aria-label={`Adicionar ${product.nome} ao carrinho`}
+    >
+      <svg
+        class="cd-card__plus"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        aria-hidden="true"
       >
-        <svg class="cd-card__plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
-          <path d="M12 5v14M5 12h14" />
-        </svg>
-        <span class="cd-card__qty" data-qty-label aria-hidden="true"></span>
-      </button>
-    )
-  }
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span class="cd-card__qty" data-qty-label aria-hidden="true"></span>
+    </button>
+  )}
 </article>
 
 <style>
@@ -114,7 +122,9 @@ const catSlug = slugify(product.categoria);
     isolation: isolate;
   }
   .cd-card__media :global(.cd-media__img) {
-    transition: transform var(--dur-in) var(--ease-emph), filter var(--dur-emph) var(--ease-emph);
+    transition:
+      transform var(--dur-in) var(--ease-emph),
+      filter var(--dur-emph) var(--ease-emph);
   }
   .cd-card__soldout {
     position: absolute;

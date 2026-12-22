@@ -24,16 +24,39 @@ import Snackbar from './Snackbar.astro';
 
 <div class="cd-rail cd-rail--fab">
   <!-- Botao flutuante (FAB estendido), so no celular e so com itens -->
-  <button class="cd-fab cd-state" type="button" data-open-cart data-fab data-visible="false" tabindex="-1" aria-hidden="true" aria-label="Abrir carrinho">
+  <button
+    class="cd-fab cd-state"
+    type="button"
+    data-open-cart
+    data-fab
+    data-visible="false"
+    tabindex="-1"
+    aria-hidden="true"
+    aria-label="Abrir carrinho"
+  >
     <span class="cd-fab__icon">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <circle cx="9" cy="20" r="1.4"></circle>
         <circle cx="18" cy="20" r="1.4"></circle>
         <path d="M2 3h3l2.6 12.4a1.8 1.8 0 0 0 1.8 1.4h8.4a1.8 1.8 0 0 0 1.8-1.4L21 7H6"></path>
       </svg>
-      <span class="cd-badge" data-cart-count hidden>0</span>
+      <span class="cd-badge" data-cart-count hidden>
+        0
+      </span>
     </span>
-    <span class="cd-fab__total" data-cart-subtotal-text>R$ 0,00</span>
+    <span class="cd-fab__total" data-cart-subtotal-text>
+      R$ 0,00
+    </span>
   </button>
 </div>
 
