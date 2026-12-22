@@ -7,6 +7,7 @@ import PageHero from '../components/PageHero.astro';
 import { SITE_NAME } from '../config/site';
 import { getSobrePagina } from '../data/paginas';
 import { paragrafos } from '../content/paginas-schema';
+import { productHasPhoto } from '../data/menu-helpers';
 
 // Pagina "Sobre". O conteudo (foto opcional e texto em tom pessoal) e
 // editado no CMS em Configuracoes -> Pagina Sobre
@@ -22,6 +23,8 @@ const textos = paragrafos(sobre.texto);
 // texto do botao FIXO (o campo editavel "chamada" foi desativado no CMS).
 // ANTES: const chamada = sobre.chamada ?? 'Ver Cardápio';
 const chamada = 'Ver Cardápio';
+// mesma checagem das fotos de produto: so arquivo do proprio site
+const temFoto = productHasPhoto({ foto: sobre.foto });
 ---
 
 <BaseLayout title={`Sobre · ${SITE_NAME}`} description={`Conheça um pouco da história por trás da ${SITE_NAME}.`}>
@@ -30,9 +33,9 @@ const chamada = 'Ver Cardápio';
   <PageHero eyebrow="Nossa história" title={`Sobre a ${SITE_NAME}`} />
 
   <main class="cd-page cd-sobre">
-    {(sobre.foto || textos.length > 0) && (
+    {(temFoto || textos.length > 0) && (
       <article class="cd-page__card cd-sobre__card">
-        {sobre.foto && (
+        {temFoto && (
           <img
             class="cd-sobre__foto"
             src={sobre.foto}

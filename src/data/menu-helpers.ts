@@ -34,10 +34,16 @@ export interface CategoryGroup {
 // imagem — o produto cai no placeholder em vez de mostrar uma imagem quebrada.
 const FORMATOS_SUPORTADOS = /\.(jpe?g|png|webp|avif|gif)$/i;
 
-/** true quando o produto tem uma foto em formato suportado pelo navegador. */
+// So caminho do proprio site ("/uploads/..."). Foto de outro endereco deixaria
+// aquele site ver o IP de cada visitante. "//site" e "/\site" tambem levam para
+// fora, e o navegador ignora tab e quebra de linha no meio do endereco.
+const CAMINHO_LOCAL = /^\/(?![/\\])[^\\\t\n\r]*$/;
+
+/** true quando a foto e do proprio site e em formato suportado pelo navegador. */
 export function productHasPhoto(product: Pick<Product, 'foto'>): boolean {
   const foto = product.foto;
-  return typeof foto === 'string' && FORMATOS_SUPORTADOS.test(foto.trim());
+  if (typeof foto !== 'string') return false;
+  return CAMINHO_LOCAL.test(foto.trim()) && FORMATOS_SUPORTADOS.test(foto.trim());
 }
 
 /** Busca um produto pelo id dentro de uma lista. */

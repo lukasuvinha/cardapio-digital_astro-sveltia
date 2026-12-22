@@ -587,12 +587,13 @@ collections:
               - name: url
                 label: 'Link do perfil'
                 widget: string
-                pattern:
-                  [
-                    "^https?://[^\\s/]+\\.[^\\s]+$",
-                    'Cole o link completo do perfil, começando com https:// (ex.: https://www.instagram.com/minhaloja)',
+                pattern: [
+                    # so os dominios das redes acima (lista espelhada de
+                    # DOMINIOS_DA_REDE em src/content/rodape-schema.ts)
+                    '^https?://([a-z0-9-]+\.)*(instagram\.com|tiktok\.com|facebook\.com|fb\.com|pinterest\.com|pinterest\.pt|pin\.it|x\.com|twitter\.com|youtube\.com|youtu\.be|threads\.net|threads\.com)(/[^\s]*)?$',
+                    'Cole o link completo do perfil na rede escolhida, começando com https:// (ex.: https://www.instagram.com/minhaloja)',
                   ]
-                hint: 'Obrigatório. Abra seu perfil na rede, copie o endereço e cole aqui.'
+                hint: 'Obrigatório. Abra seu perfil na rede, copie o endereço e cole aqui. Se o link for de outra rede, o ícone não aparece no site.'
               - { name: ativo, label: 'Mostrar no site', widget: boolean, default: true }
 
       # --- DESATIVADO a pedido do cliente: edicao do texto do WhatsApp pelo

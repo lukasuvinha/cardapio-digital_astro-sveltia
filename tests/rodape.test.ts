@@ -10,6 +10,7 @@ import {
   horarioVisivel,
   textoHorario,
   formatarHora,
+  DOMINIOS_DA_REDE,
   linkValido,
   REDES_SOCIAIS,
   NOME_DA_REDE,
@@ -194,5 +195,42 @@ describe('CMS (public/admin/config.yml) — Configuracoes -> Rodape', () => {
     expect(re.test('http://tiktok.com/@minhaloja')).toBe(true);
     expect(re.test('instagram.com/minhaloja')).toBe(false);
     expect(re.test('')).toBe(false);
+  });
+});
+
+describe('link so do dominio da propria rede (ataque: phishing pelo rodape)', () => {
+  const aparece = (rede: string, url: string) => redesVisiveis({ redes: [{ rede, url, ativo: true }] }).length === 1;
+  const cfg = load(readFileSync(join(process.cwd(), 'public/admin/config.yml'), 'utf8')) as any;
+  const arquivos = cfg.collections.find((c: any) => c.name === 'configuracoes').files;
+  const redes = arquivos.find((f: any) => f.name === 'rodape').fields.find((f: any) => f.name === 'redes');
+  const re = new RegExp(redes.fields.find((f: any) => f.name === 'url').pattern[0]);
+
+  it.each([
+    'https://instagram.com.evil.com/loja',
+    'https://evil.com/instagram.com',
+    'https://evilinstagram.com/loja',
+    'https://instagram.com@evil.com/loja',
+    'https://evil.com?instagram.com',
+    'https://evil.com#.instagram.com',
+    'https://evil.com\\.instagram.com',
+  ])('recusa %s no site e no painel', (golpe) => {
+    expect(aparece('instagram', golpe)).toBe(false);
+    expect(re.test(golpe)).toBe(false);
+  });
+
+  it('recusa link de uma rede cadastrado como outra', () => {
+    expect(aparece('instagram', 'https://www.tiktok.com/@loja')).toBe(false);
+  });
+
+  it('todo dominio aceito pelo site tambem e aceito pelo painel, com subdominio', () => {
+    for (const [rede, dominios] of Object.entries(DOMINIOS_DA_REDE)) {
+      for (const d of dominios) {
+        for (const link of [`https://${d}/loja`, `https://www.${d}/loja?x=1`]) {
+          expect(aparece(rede, link), link).toBe(true);
+          expect(re.test(link), link).toBe(true);
+        }
+      }
+    }
+    expect(aparece('pinterest', 'https://br.pinterest.com/loja')).toBe(true);
   });
 });

@@ -29,6 +29,22 @@ export const NOME_DA_REDE: Record<RedeSocial, string> = {
   threads: 'Threads',
 };
 
+/**
+ * Dominios de cada rede. O link so aparece se for de um deles (ou de um
+ * subdominio): "instagram.com.golpe.com" com o icone do Instagram seria phishing.
+ * O pattern do campo "url" em public/admin/config.yml repete esta lista;
+ * tests/rodape.test.ts confere que os dois combinam.
+ */
+export const DOMINIOS_DA_REDE: Record<RedeSocial, readonly string[]> = {
+  instagram: ['instagram.com'],
+  tiktok: ['tiktok.com'],
+  facebook: ['facebook.com', 'fb.com'],
+  pinterest: ['pinterest.com', 'pinterest.pt', 'pin.it'],
+  x: ['x.com', 'twitter.com'],
+  youtube: ['youtube.com', 'youtu.be'],
+  threads: ['threads.net', 'threads.com'],
+};
+
 const redeItem = z.object({
   rede: z.string().optional(),
   url: z.string().optional(),
@@ -129,6 +145,13 @@ export function linkValido(url: string | undefined): boolean {
   }
 }
 
+/** Link valido E do dominio da propria rede. */
+function linkDaRede(rede: RedeSocial, url: string | undefined): boolean {
+  if (!linkValido(url)) return false;
+  const host = new URL(url!.trim()).hostname;
+  return DOMINIOS_DA_REDE[rede].some((d) => host === d || host.endsWith(`.${d}`));
+}
+
 export interface RedeVisivel {
   rede: RedeSocial;
   nome: string;
@@ -137,7 +160,7 @@ export interface RedeVisivel {
 
 /**
  * Redes que aparecem no site, na ordem cadastrada: so as LIGADAS, de uma rede
- * conhecida e COM link valido. Itens repetidos da mesma rede: vale o primeiro.
+ * conhecida e COM link valido do dominio dela. Itens repetidos da mesma rede: vale o primeiro.
  */
 export function redesVisiveis(config: Partial<RodapeConfig> | undefined): RedeVisivel[] {
   const vistas = new Set<string>();
@@ -145,7 +168,7 @@ export function redesVisiveis(config: Partial<RodapeConfig> | undefined): RedeVi
   for (const item of config?.redes ?? []) {
     const rede = (item.rede ?? '') as RedeSocial;
     if (!(REDES_SOCIAIS as readonly string[]).includes(rede)) continue;
-    if (item.ativo === false || !linkValido(item.url) || vistas.has(rede)) continue;
+    if (item.ativo === false || !linkDaRede(rede, item.url) || vistas.has(rede)) continue;
     vistas.add(rede);
     out.push({ rede, nome: NOME_DA_REDE[rede], url: item.url!.trim() });
   }

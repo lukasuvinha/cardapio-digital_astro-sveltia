@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import {
   groupByCategory,
   categoriasDe,
@@ -159,5 +160,35 @@ describe('schema Zod do produto (validacao de tipos)', () => {
   it('aceita escondido=true e rejeita valor nao booleano', () => {
     expect(produtoBaseSchema.parse({ ...base, escondido: true }).escondido).toBe(true);
     expect(() => produtoBaseSchema.parse({ ...base, escondido: 'sim' })).toThrow();
+  });
+});
+
+describe('foto so do proprio site (ataque: rastrear visitante)', () => {
+  it.each([
+    'https://rastreador.exemplo/pixel.png',
+    '//rastreador.exemplo/pixel.png',
+    '/\\rastreador.exemplo/pixel.png',
+    '/\t/rastreador.exemplo/pixel.png',
+    '\\\\rastreador.exemplo/pixel.png',
+    'data:image/svg+xml,x.png',
+    'uploads/sem-barra.png',
+  ])('%j cai no placeholder', (foto) => {
+    expect(productHasPhoto({ foto })).toBe(false);
+  });
+  it('caminho local com espaco e acento continua valendo', () => {
+    expect(productHasPhoto({ foto: '/uploads/pão de mel.webp' })).toBe(true);
+  });
+  it('a pagina Sobre usa a mesma checagem', () => {
+    const src = readFileSync('src/pages/sobre.astro', 'utf8');
+    expect(src).toContain('productHasPhoto({ foto: sobre.foto })');
+  });
+});
+
+describe('preco impossivel', () => {
+  const p = { nome: 'X', categoria: 'Y' };
+  it('negativo e recusado no build; zero e centavos passam', () => {
+    expect(produtoBaseSchema.safeParse({ ...p, preco: -10 }).success).toBe(false);
+    expect(produtoBaseSchema.safeParse({ ...p, preco: 0 }).success).toBe(true);
+    expect(produtoBaseSchema.safeParse({ ...p, preco: 4.5 }).success).toBe(true);
   });
 });
