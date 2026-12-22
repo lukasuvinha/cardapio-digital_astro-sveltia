@@ -93,16 +93,13 @@ describe('cupom', () => {
     validade: '2099-12-31',
     ...extra,
   });
-  it.each([
-    ['percentual acima de 100', cupom({ valor: 500 })],
-    ['valor fixo maior que o pedido', cupom({ tipo: 'valor_fixo', valor: 9999 })],
-  ])('%s nunca deixa o total negativo', (_n, c) => {
-    const r = applyCoupon([c], 'x', 20);
+  it('valor fixo maior que o pedido nunca deixa o total negativo', () => {
+    const r = applyCoupon([cupom({ tipo: 'valor_fixo', valor: 9999 })], 'x', 20);
     expect(r.ok && r.total).toBe(0);
   });
-  it('valor negativo nao aumenta nem reduz o total', () => {
-    const r = applyCoupon([cupom({ valor: -50 })], 'x', 20);
-    expect(r.ok && r.total).toBe(20);
+  // ANTES: estes dois eram aceitos e so limitados. Agora o cupom nem vale.
+  it.each([500, -50])('percentual de %i e recusado', (valor) => {
+    expect(applyCoupon([cupom({ valor })], 'x', 20).ok).toBe(false);
   });
 });
 

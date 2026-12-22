@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   applyCoupon,
   computeDesconto,
+  cuponsPublicaveis,
   isExpired,
   findCoupon,
   couponErrorMessage,
@@ -131,6 +132,75 @@ describe('isExpired', () => {
   it('hora em formato invalido/ausente cai no fim do dia (nao trava)', () => {
     const cupom: Coupon = { codigo: 'X', tipo: 'percentual', valor: 10, validade: '2026-07-11', hora: 'abc' };
     expect(isExpired(cupom, HOJE)).toBe(false); // 12:00 ainda dentro do dia
+  });
+});
+
+describe('validade em formato errado (ataque: cupom eterno)', () => {
+  it.each(['31/12/2020', '12/31/2099', '2099-13-01', '2099-02-30', 'nunca', '2099', '0'])(
+    'validade "%s" conta como vencida',
+    (validade) => {
+      const c: Coupon = { codigo: 'X', tipo: 'percentual', valor: 50, validade };
+      expect(isExpired(c, HOJE)).toBe(true);
+      expect(applyCoupon([c], 'X', 100, HOJE)).toEqual({ ok: false, motivo: 'expirado' });
+    },
+  );
+
+  it('data valida em ano bissexto continua valendo', () => {
+    const c: Coupon = { codigo: 'X', tipo: 'percentual', valor: 50, validade: '2028-02-29' };
+    expect(isExpired(c, HOJE)).toBe(false);
+  });
+
+  it('hora impossivel conta como vencida', () => {
+    const c: Coupon = { codigo: 'X', tipo: 'percentual', valor: 50, validade: '2099-01-01', hora: '27:80' };
+    expect(isExpired(c, HOJE)).toBe(true);
+  });
+});
+
+describe('valor impossivel (ataque: pedido de graca por erro de digitacao)', () => {
+  it.each([
+    ['percentual acima de 100', 'percentual', 1000],
+    ['percentual zero', 'percentual', 0],
+    ['negativo', 'valor_fixo', -5],
+    ['NaN', 'valor_fixo', NaN],
+    ['infinito', 'valor_fixo', Infinity],
+  ] as const)('%s: o cupom nao vale', (_n, tipo, valor) => {
+    const c: Coupon = { codigo: 'X', tipo, valor, validade: '2099-01-01' };
+    expect(applyCoupon([c], 'X', 100, HOJE)).toEqual({ ok: false, motivo: 'inexistente' });
+  });
+
+  it('100% e valor fixo acima de 100 continuam permitidos', () => {
+    const brinde: Coupon = { codigo: 'X', tipo: 'percentual', valor: 100, validade: '2099-01-01' };
+    const fixo: Coupon = { codigo: 'Y', tipo: 'valor_fixo', valor: 150, validade: '2099-01-01' };
+    expect(applyCoupon([brinde], 'X', 80, HOJE)).toMatchObject({ ok: true, total: 0 });
+    expect(applyCoupon([fixo], 'Y', 400, HOJE)).toMatchObject({ ok: true, total: 250 });
+  });
+});
+
+describe('cuponsPublicaveis (o que vai para o HTML)', () => {
+  const c = (codigo: string, extra: Partial<Coupon> = {}): Coupon => ({
+    codigo,
+    tipo: 'percentual',
+    valor: 10,
+    validade: '2099-12-31',
+    ...extra,
+  });
+  const codigos = (lista: Coupon[], agora: Date) => cuponsPublicaveis(lista, agora).map((x) => x.codigo);
+
+  it('tira vencido, data invalida e valor impossivel; mantem o valido', () => {
+    const lista = [
+      c('BOM'),
+      c('VENCIDO', { validade: '2020-01-01' }),
+      c('DATARUIM', { validade: '31/12/2099' }),
+      c('MILPORCENTO', { valor: 1000 }),
+    ];
+    expect(codigos(lista, HOJE)).toEqual(['BOM']);
+  });
+
+  it('nao tira cedo demais: o build roda em UTC e a loja pode estar horas atras', () => {
+    const lista = [c('HOJE', { validade: '2026-07-11' })];
+    // 3h depois da meia-noite no relogio do build = ainda dia 11 no Brasil
+    expect(codigos(lista, new Date('2026-07-12T03:00:00'))).toEqual(['HOJE']);
+    expect(codigos(lista, new Date('2026-07-12T13:00:00'))).toEqual([]);
   });
 });
 

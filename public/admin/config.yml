@@ -173,7 +173,7 @@ collections:
           name: codigo,
           label: 'Código',
           widget: string,
-          hint: 'Ex.: BEMVINDO10. O cliente digita este código no carrinho (não diferencia maiúsculas/minúsculas).',
+          hint: 'Ex.: BEMVINDO10. O cliente digita este código no carrinho (não diferencia maiúsculas/minúsculas). Atenção: o código é público, qualquer visitante consegue descobri-lo.',
         }
       # ATENCAO: campo em estilo BLOCO (sem as chaves { }). Uma lista em bloco
       # (options com "-") NAO pode ficar dentro de um mapping em fluxo { } —
@@ -193,7 +193,7 @@ collections:
           value_type: float,
           min: 0,
           step: 0.5,
-          hint: 'Percentual: 10 = 10% de desconto. Valor fixo: 5 = R$ 5,00 de desconto.',
+          hint: 'Percentual: 10 = 10% de desconto (de 0,5 a 100; acima de 100 o cupom não funciona). Valor fixo: 5 = R$ 5,00 de desconto.',
         }
       # Data de validade. O widget "date" foi DEPRECADO/removido no Sveltia CMS
       # (e no Decap 3.0) — usar "date" derruba o painel. A forma suportada e o
