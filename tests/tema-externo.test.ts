@@ -150,7 +150,7 @@ describe('o site pode ser embutido em iframe', () => {
     for (const f of arquivos) {
       expect(readFileSync(f, 'utf8')).not.toMatch(/x-frame-options|frame-ancestors/i);
     }
-    // sem arquivo _headers do Cloudflare
-    expect(() => readFileSync('public/_headers', 'utf8')).toThrow();
+    // ANTES: exigia que public/_headers nao existisse. Agora ele existe, e
+    // tests/headers.test.ts garante que so /admin bloqueia iframe.
   });
 });
