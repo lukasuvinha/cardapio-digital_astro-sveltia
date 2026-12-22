@@ -115,7 +115,7 @@ describe('3b. abertura fluida dos paineis', () => {
   });
 
   it('sem realce de toque em links e clicaveis dos cards', () => {
-    expect(css('src/styles/global.css')).toMatch(/:where\(a,[^)]*\[data-open-detail\][^)]*\)\s*{\s*-webkit-tap-highlight-color:\s*transparent/);
+    expect(css('src/styles/global.css')).toMatch(/:where\(\s*a,[^)]*\[data-open-detail\][^)]*\)\s*{\s*-webkit-tap-highlight-color:\s*transparent/);
   });
 });
 
