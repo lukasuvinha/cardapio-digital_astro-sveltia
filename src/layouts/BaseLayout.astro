@@ -6,7 +6,7 @@
 import '../styles/theme.css';
 import '../styles/theme-confeitaria.css';
 import '../styles/global.css';
-import { THEME_NAME, THEME_FONTS_URL, THEME_COLOR_LIGHT, THEME_COLOR_DARK } from '../config/theme';
+import { ACTIVE_THEME, THEME_FONTS_URL, THEME_COLOR_LIGHT, THEME_COLOR_DARK } from '../config/theme';
 import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, SITE_OG_IMAGE } from '../config/site';
 import { SCRIPT_TEMA_INICIAL } from '../lib/theme';
 
@@ -33,7 +33,7 @@ const ogImageURL = Astro.site ? new URL(image, Astro.site).href : image;
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-ui-theme={THEME_NAME}>
+<html lang="pt-BR" data-ui-theme={ACTIVE_THEME}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

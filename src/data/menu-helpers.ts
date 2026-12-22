@@ -60,7 +60,7 @@ export function categoriasDe(produtos: Product[]): string[] {
 }
 
 /** Ordena por id numerico (p1, p2, ... p10), preservando a ordem do cardapio. */
-export function porId(a: Product, b: Product): number {
+function porId(a: Product, b: Product): number {
   const na = Number(a.id.replace(/\D/g, '')) || 0;
   const nb = Number(b.id.replace(/\D/g, '')) || 0;
   return na - nb || a.id.localeCompare(b.id);

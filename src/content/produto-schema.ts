@@ -29,4 +29,5 @@ export const produtoBaseSchema = z.object({
   foto: z.string().optional(),
 });
 
+/** @public tipo do schema, para quem adaptar o template (o Knip nao acusa) */
 export type ProdutoBase = z.infer<typeof produtoBaseSchema>;

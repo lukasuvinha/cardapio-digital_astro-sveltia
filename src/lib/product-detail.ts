@@ -6,7 +6,7 @@ import { formatPrice } from './format';
 import { showSnackbar } from './snackbar';
 
 /** Abre o carrinho (o CartDrawer escuta este evento). */
-export function abrirCarrinho(): void {
+function abrirCarrinho(): void {
   document.dispatchEvent(new CustomEvent('cd:open-cart'));
 }
 

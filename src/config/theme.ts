@@ -46,7 +46,8 @@ export const ACTIVE_THEME: ThemeName = 'material';
 
 const ativo: ThemeConfig = THEMES[ACTIVE_THEME];
 
-export const THEME_NAME: ThemeName = ACTIVE_THEME;
+// ANTES: export const THEME_NAME: ThemeName = ACTIVE_THEME; (o mesmo valor com
+// dois nomes; o BaseLayout agora usa ACTIVE_THEME direto).
 export const THEME_FONTS_URL = ativo.fontsUrl;
 export const THEME_COLOR_LIGHT = ativo.colorLight;
 export const THEME_COLOR_DARK = ativo.colorDark;

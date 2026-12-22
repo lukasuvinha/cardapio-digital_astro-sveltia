@@ -54,7 +54,7 @@ const NOME_DIA: Record<DiaSemana, { nome: string; plural: string; rotulo: string
   domingo: { nome: 'domingo', plural: 'aos domingos', rotulo: 'Domingo' },
 };
 
-/** Rotulo do dia no menu do CMS (ex.: "Terça-feira"). */
+/** Rotulo do dia no menu do CMS (ex.: "Terça-feira"). @public ainda sem uso no site */
 export function rotuloDia(dia: DiaSemana): string {
   return NOME_DIA[dia].rotulo;
 }

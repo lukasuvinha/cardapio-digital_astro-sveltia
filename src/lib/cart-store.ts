@@ -26,7 +26,7 @@ function read(): Cart {
       }
       return limpo;
     }
-  } catch (e) {
+  } catch {
     /* localStorage indisponivel ou JSON invalido: comeca vazio */
   }
   return {};
@@ -38,7 +38,7 @@ const listeners = new Set<Listener>();
 function persist() {
   try {
     localStorage.setItem(KEY, JSON.stringify(cart));
-  } catch (e) {
+  } catch {
     /* ignora: modo privado / storage cheio */
   }
 }

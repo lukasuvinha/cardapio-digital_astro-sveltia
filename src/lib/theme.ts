@@ -17,10 +17,10 @@
 
 export type Tema = 'light' | 'dark';
 
-export const CHAVE_TEMA = 'cd-theme';
+const CHAVE_TEMA = 'cd-theme';
 export const CHAVE_TEMA_EMBUTIDO = 'cd-theme-embed';
 
-export function ehTema(v: unknown): v is Tema {
+function ehTema(v: unknown): v is Tema {
   return v === 'light' || v === 'dark';
 }
 
@@ -99,7 +99,7 @@ function trocarTema(theme: Tema, persistir: boolean) {
     } else {
       sessionStorage.setItem(CHAVE_TEMA_EMBUTIDO, theme);
     }
-  } catch (e) {
+  } catch {
     /* storage indisponivel: mantem apenas na pagina atual */
   }
   document.querySelectorAll('.cd-theme-toggle').forEach((btn) => {

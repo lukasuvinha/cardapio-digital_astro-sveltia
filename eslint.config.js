@@ -18,6 +18,18 @@ export default [
   // Regras recomendadas para arquivos .astro (inclui o parser de .astro).
   ...astro.configs.recommended,
 
+  // Prefixo "_" = variavel descartada de proposito (ex.: tirar um campo de um
+  // objeto por desestruturacao nos testes).
+  {
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['error', { varsIgnorePattern: '^_', argsIgnorePattern: '^_' }],
+    },
+  },
+
+  // Os testes leem YAML/JSON sem formato fixo (config.yml do CMS): "any" ali e
+  // aceitavel. No codigo do site a regra continua valendo.
+  { files: ['tests/**'], rules: { '@typescript-eslint/no-explicit-any': 'off' } },
+
   // O codigo roda tanto no navegador (scripts do cliente) quanto no Node (build/testes).
   {
     languageOptions: {

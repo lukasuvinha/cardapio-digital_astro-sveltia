@@ -131,7 +131,7 @@ describe('schema Zod do produto (validacao de tipos)', () => {
   });
 
   it('assume disponivel=true quando omitido', () => {
-    const { disponivel, ...semDisp } = base;
+    const { disponivel: _disponivel, ...semDisp } = base;
     expect(produtoBaseSchema.parse(semDisp).disponivel).toBe(true);
   });
 
@@ -144,7 +144,7 @@ describe('schema Zod do produto (validacao de tipos)', () => {
   });
 
   it('exige nome', () => {
-    const { nome, ...semNome } = base;
+    const { nome: _nome, ...semNome } = base;
     expect(() => produtoBaseSchema.parse(semNome)).toThrow();
   });
 

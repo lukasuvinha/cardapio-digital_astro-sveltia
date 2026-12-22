@@ -932,7 +932,7 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
     // Entrega estiver ligada, o unico valor possivel ja comeca selecionado
     // (nao ha seletor para o cliente trocar).
     const fulfillmentPadrao: Fulfillment = checkoutConfig.retiradaHabilitada ? 'retirada' : 'entrega';
-    let selecionado = { fulfillment: fulfillmentPadrao, payment: 'pix' as Payment };
+    const selecionado = { fulfillment: fulfillmentPadrao, payment: 'pix' as Payment };
     if (addressField) addressField.hidden = selecionado.fulfillment !== 'entrega';
     // codigo do cupom aplicado (null = nenhum). O desconto e recalculado a cada
     // render, pois o subtotal muda quando o cliente altera o carrinho.

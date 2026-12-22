@@ -31,6 +31,7 @@ export function formatOrderNumber(seq: number): string {
 /**
  * Proximo numero de pedido: incrementa e persiste o contador do navegador.
  * Retorna ja formatado (ex.: "DE0007").
+ * @public guardado para reativacao (ver o import comentado em CartDrawer.astro)
  */
 export function nextOrderNumber(): string {
   let seq = 1;
