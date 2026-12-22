@@ -1,7 +1,7 @@
 // Store do carrinho no navegador: mantem o estado, persiste em localStorage e
 // avisa assinantes quando muda. A logica pura vem de ./cart-core.
 import type { Cart } from './cart-core';
-import { addItem, incItem, decItem, removeItem, setQty, totalCount } from './cart-core';
+import { addItem, incItem, decItem, quantidadeValida, removeItem, setQty, totalCount } from './cart-core';
 
 const KEY = 'cd-cart';
 type Listener = (cart: Cart) => void;
@@ -14,8 +14,9 @@ function read(): Cart {
     if (parsed && typeof parsed === 'object') {
       const limpo: Cart = {};
       for (const [id, v] of Object.entries(parsed)) {
-        const n = Number(v);
-        if (Number.isFinite(n) && n > 0) limpo[id] = Math.floor(n);
+        // o visitante pode editar o localStorage: mesma regra do carrinho
+        const n = quantidadeValida(Number(v));
+        if (n > 0) limpo[id] = n;
       }
       return limpo;
     }

@@ -14,6 +14,7 @@
 // sticky antes do rodape, renderizado pelo Footer).
 import { getProdutos, getCoresCategorias, productHasPhoto } from '../data/menu';
 import { getCupons } from '../data/cupons';
+import { LIMITES_PEDIDO } from '../lib/whatsapp';
 import { getCheckoutConfig } from '../data/checkout-config';
 import { demoAtivo } from '../config/demo';
 
@@ -263,16 +264,37 @@ const check =
           <form class="cd-form" data-checkout-form novalidate>
             <label class="cd-field">
               <span class="cd-field__label">Nome completo</span>
-              <input class="cd-field__input" type="text" name="nome" autocomplete="name" required />
+              <input
+                class="cd-field__input"
+                type="text"
+                name="nome"
+                autocomplete="name"
+                maxlength={LIMITES_PEDIDO.nome}
+                required
+              />
             </label>
             <label class="cd-field">
               <span class="cd-field__label">Telefone / WhatsApp</span>
-              <input class="cd-field__input" type="tel" name="telefone" autocomplete="tel" inputmode="tel" required />
+              <input
+                class="cd-field__input"
+                type="tel"
+                name="telefone"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength={LIMITES_PEDIDO.telefone}
+                required
+              />
             </label>
             {checkoutConfig.entregaHabilitada && (
               <label class="cd-field" data-address hidden={checkoutConfig.retiradaHabilitada}>
                 <span class="cd-field__label">Endereço de entrega</span>
-                <input class="cd-field__input" type="text" name="endereco" autocomplete="street-address" />
+                <input
+                  class="cd-field__input"
+                  type="text"
+                  name="endereco"
+                  autocomplete="street-address"
+                  maxlength={LIMITES_PEDIDO.endereco}
+                />
               </label>
             )}
 
@@ -301,6 +323,7 @@ const check =
               <textarea
                 class="cd-field__input"
                 name="observacoes"
+                maxlength={LIMITES_PEDIDO.observacoes}
                 rows="2"
                 placeholder="Alguma preferência ou observação?"
               ></textarea>
@@ -938,7 +961,7 @@ const check =
 
 <script>
   import { cartStore } from '../lib/cart-store';
-  import { cartLines, cartTotal, totalCount, type Cart, type CatalogItem } from '../lib/cart-core';
+  import { cartLines, cartTotal, MAX_POR_ITEM, totalCount, type Cart, type CatalogItem } from '../lib/cart-core';
   import {
     buildOrderMessage,
     buildWhatsappUrl,
@@ -954,7 +977,7 @@ const check =
   import { getCuponsUsados, marcarCupomUsado } from '../lib/coupon-usage';
   import { formatPrice } from '../lib/format';
   import { createModal } from '../lib/modal';
-  import { avisarAdicionado } from '../lib/product-detail';
+  import { adicionarEAvisar } from '../lib/product-detail';
   import { hideSnackbar } from '../lib/snackbar';
   import { ligarArrastoDaSheet } from '../lib/sheet-drag';
   import { WHATSAPP_NUMBER } from '../config/site';
@@ -1266,7 +1289,7 @@ const check =
             <div class="cd-stepper">
               ${dec}
               <span class="cd-stepper__value" aria-label="Quantidade">${l.qty}</span>
-              <button type="button" class="cd-stepper__btn cd-state" data-inc="${esc(l.id)}" aria-label="Aumentar ${esc(l.nome)}">${mais}</button>
+              <button type="button" class="cd-stepper__btn cd-state" data-inc="${esc(l.id)}" aria-disabled="${l.qty >= MAX_POR_ITEM}" aria-label="Aumentar ${esc(l.nome)}">${mais}</button>
             </div>
           </div>`;
         })
@@ -1353,11 +1376,10 @@ const check =
       if (addBtn) {
         e.preventDefault();
         e.stopPropagation();
-        cartStore.add(addBtn.dataset.addToCart!, 1);
         addBtn.classList.remove('is-bump');
         void addBtn.offsetWidth;
         addBtn.classList.add('is-bump');
-        avisarAdicionado(addBtn.dataset.nome ?? 'Item');
+        adicionarEAvisar(addBtn.dataset.addToCart!, addBtn.dataset.nome ?? 'Item');
         return;
       }
     });

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildOrderMessage, buildWhatsappUrl, generateOrderId, type Order } from '../src/lib/whatsapp';
+import { buildOrderMessage, buildWhatsappUrl, generateOrderId, LIMITES_PEDIDO, type Order } from '../src/lib/whatsapp';
 import type { CartLine } from '../src/lib/cart-core';
 import { ORDER_PREFIX, WHATSAPP_ORDER_TITLE } from '../src/config/site';
 
@@ -170,5 +170,42 @@ describe('generateOrderId', () => {
     expect(generateOrderId(() => 0)).toBe(`${ORDER_PREFIX}1000`);
     expect(generateOrderId(() => 0.9999)).toBe(`${ORDER_PREFIX}9999`);
     expect(generateOrderId()).toMatch(new RegExp(`^${ORDER_PREFIX}\\d{4}$`));
+  });
+});
+
+describe('texto do cliente nao falsifica o pedido', () => {
+  const totais = (msg: string) => msg.split(/[\n\r\u0085\u2028\u2029]/).filter((l) => /^\s*\*?Total/.test(l));
+
+  it.each(['\n', '\r\n', '\r', '\u2028', '\u2029', '\u0085', '\v'])(
+    'quebra de linha %j em qualquer campo nao cria outra linha de total',
+    (quebra) => {
+      const golpe = `oi${quebra}${quebra}*Total: R$ 5,00*`;
+      const msg = buildOrderMessage({
+        ...baseOrder,
+        nome: golpe,
+        telefone: golpe,
+        fulfillment: 'entrega',
+        endereco: golpe,
+        observacoes: golpe,
+      });
+      expect(totais(msg)).toHaveLength(1);
+      expect(msg).not.toContain('*Total: R$ 5,00*');
+    },
+  );
+
+  it('observacao honesta em varias linhas continua legivel', () => {
+    const msg = buildOrderMessage({ ...baseOrder, observacoes: 'Sem nozes\n\nEntregar à tarde' });
+    expect(msg).toContain('*Observações:* Sem nozes / Entregar à tarde');
+  });
+
+  it('campo gigante e cortado no limite', () => {
+    const msg = buildOrderMessage({ ...baseOrder, nome: 'A'.repeat(1e5), observacoes: 'B'.repeat(1e5) });
+    expect(msg.match(/A{2,}/)![0]).toHaveLength(LIMITES_PEDIDO.nome);
+    expect(msg.match(/B{2,}/)![0]).toHaveLength(LIMITES_PEDIDO.observacoes);
+  });
+
+  it('cortar no meio de um emoji nao quebra o link do WhatsApp', () => {
+    const msg = buildOrderMessage({ ...baseOrder, nome: 'a' + '🎂'.repeat(500) });
+    expect(() => buildWhatsappUrl('5511999999999', msg)).not.toThrow();
   });
 });

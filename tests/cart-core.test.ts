@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import {
   addItem,
   setQty,
@@ -8,6 +8,7 @@ import {
   totalCount,
   cartLines,
   cartTotal,
+  MAX_POR_ITEM,
   type Cart,
   type CatalogItem,
 } from '../src/lib/cart-core';
@@ -90,5 +91,47 @@ describe('linhas e total do carrinho', () => {
     const p2 = products.find((p) => p.id === 'p2')!;
     const total = cartTotal({ p1: 2, p2: 1, p6: 5, zzz: 9 }, products);
     expect(total).toBe(p1.preco * 2 + p2.preco * 1);
+  });
+});
+
+describe('limite de unidades por item', () => {
+  it('o limite combinado com a loja e 99', () => {
+    expect(MAX_POR_ITEM).toBe(99);
+  });
+  it('somar, definir e incrementar param em 99', () => {
+    expect(addItem({ p1: 98 }, 'p1', 5)).toEqual({ p1: 99 });
+    expect(addItem({}, 'p1', 1e300)).toEqual({ p1: 99 });
+    expect(setQty({}, 'p1', 100)).toEqual({ p1: 99 });
+    expect(incItem({ p1: 99 }, 'p1')).toEqual({ p1: 99 });
+  });
+  it('99 passa inteiro e cada item tem o seu limite', () => {
+    expect(addItem({ p1: 99 }, 'p3', 99)).toEqual({ p1: 99, p3: 99 });
+  });
+  it.each([NaN, -1, 0, 0.5])('quantidade %s nao cria item', (qty) => {
+    expect(addItem({}, 'p1', qty)).toEqual({});
+    expect(setQty({ p1: 2 }, 'p1', qty)).toEqual({});
+  });
+  it('quantidade quebrada e arredondada para baixo', () => {
+    expect(setQty({}, 'p1', 2.9)).toEqual({ p1: 2 });
+  });
+});
+
+describe('carrinho salvo adulterado (localStorage)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const abrirCom = async (salvo: string) => {
+    vi.resetModules();
+    vi.stubGlobal('localStorage', { getItem: () => salvo, setItem: () => {} });
+    const { cartStore } = await import('../src/lib/cart-store');
+    return cartStore.get();
+  };
+  it.each([
+    ['meia unidade', '{"a":0.5}', {}],
+    ['numero gigante', '{"a":1e300}', { a: 99 }],
+    ['infinito', '{"a":1e999}', {}],
+    ['negativo e texto', '{"a":-3,"b":"abc"}', {}],
+    ['JSON quebrado', '{"a":', {}],
+    ['valido', '{"a":3}', { a: 3 }],
+  ])('%s', async (_n, salvo, esperado) => {
+    expect(await abrirCom(salvo)).toEqual(esperado);
   });
 });

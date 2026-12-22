@@ -68,6 +68,31 @@ const MENSAGEM_FINAL = '';
 //   lugar de MENSAGEM_FINAL)...
 // }
 
+/**
+ * Tamanho maximo de cada campo digitado pelo cliente. Vale no formulario
+ * (maxlength) e de novo aqui, porque o navegador do cliente pode ser alterado.
+ */
+export const LIMITES_PEDIDO = { nome: 80, telefone: 25, endereco: 200, observacoes: 500 } as const;
+
+/**
+ * Texto do cliente numa linha so e sem asterisco (negrito do WhatsApp). Sem
+ * isto, uma observacao com quebra de linha imita a linha "*Total: ...*".
+ */
+function textoDoCliente(texto: string, limite: number): string {
+  return (
+    texto
+      .replace(/\*/g, '')
+      .split(/[\n\r\v\f\u0085\u2028\u2029]+/)
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .join(' / ')
+      .slice(0, limite)
+      // o corte pode partir um emoji ao meio, e metade quebra o encodeURIComponent
+      .replace(/[\uD800-\uDBFF]$/, '')
+      .trim()
+  );
+}
+
 /** Monta o texto do pedido em portugues, pronto para o WhatsApp. */
 export function buildOrderMessage(order: Order): string {
   const linhas: string[] = [];
@@ -106,19 +131,20 @@ export function buildOrderMessage(order: Order): string {
   linhas.push('');
 
   linhas.push('*Cliente*');
-  linhas.push(`Nome: ${order.nome}`);
-  linhas.push(`Telefone: ${order.telefone}`);
+  linhas.push(`Nome: ${textoDoCliente(order.nome, LIMITES_PEDIDO.nome)}`);
+  linhas.push(`Telefone: ${textoDoCliente(order.telefone, LIMITES_PEDIDO.telefone)}`);
   linhas.push('');
 
   linhas.push(`*Entrega:* ${FULFILLMENT_LABEL[order.fulfillment]}`);
   if (order.fulfillment === 'entrega' && order.endereco) {
-    linhas.push(`Endereço: ${order.endereco}`);
+    linhas.push(`Endereço: ${textoDoCliente(order.endereco, LIMITES_PEDIDO.endereco)}`);
   }
   linhas.push(`*Pagamento:* ${PAYMENT_LABEL[order.payment]}`);
 
-  if (order.observacoes && order.observacoes.trim()) {
+  const observacoes = textoDoCliente(order.observacoes ?? '', LIMITES_PEDIDO.observacoes);
+  if (observacoes) {
     linhas.push('');
-    linhas.push(`*Observações:* ${order.observacoes.trim()}`);
+    linhas.push(`*Observações:* ${observacoes}`);
   }
 
   // mensagem final opcional (ver MENSAGEM_FINAL no topo do arquivo)
