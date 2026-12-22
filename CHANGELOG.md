@@ -23,6 +23,24 @@ Novidades do template de cardápio digital (Astro + Sveltia CMS + Cloudflare Wor
   a mesma do botão de tema, mas a escolha não fica gravada no navegador do
   visitante. Vale com ou sem o modo demonstração.
 
+### Segurança
+
+- **Painel:** o Sveltia CMS tem versão fixa e conferência de integridade. Para
+  atualizar, siga `docs/BUGS-E-CORRECOES.md`, item 9.
+- **Cabeçalhos** (`public/_headers`): `/admin` não abre dentro de outro site e um
+  SVG enviado não executa script. O cardápio continua podendo ser embutido.
+- **Cupons:** data inválida, percentual acima de 100 ou valor zerado não valem. Os
+  vencidos saem do site a cada publicação.
+- **Pedido:** até 99 unidades por item, campos com tamanho máximo, e as observações
+  não conseguem mais imitar a linha de total.
+- **Conteúdo:** redes sociais só com link do domínio da própria rede, fotos só do
+  próprio site e preço negativo recusado.
+
+### Mudou por dentro
+
+- Astro 7 e Vitest 5, com o mesmo visual.
+- `previews` no `wrangler.jsonc`, exigido pela prévia de branch da Cloudflare.
+
 ## 2026-11-18
 
 ### Melhorado

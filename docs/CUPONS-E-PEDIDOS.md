@@ -28,6 +28,20 @@ No CMS, cada cupom tem:
 > formato `HH:MM` na hora de salvar. É uma troca consciente de "beleza do
 > seletor" por "não derrubar o painel". Ver [BUGS-E-CORRECOES.md](BUGS-E-CORRECOES.md).
 
+**Quando o cupom não vale:** data em formato errado ou que não existe (ex.:
+`31/12/2030`, 30 de fevereiro), hora impossível, percentual acima de 100 ou
+valor zero/negativo. Na dúvida, o site nega o desconto.
+
+**Os códigos são públicos.** O site não tem servidor, então a lista de cupons vai
+dentro da página e qualquer visitante pode lê-la. Os vencidos e inválidos são
+retirados a cada publicação do site (com 12 horas de folga, por causa do fuso);
+um cupom que vence entre duas publicações continua na página, mas já é recusado.
+Não crie um cupom "secreto" que cause prejuízo se todos usarem.
+
+**Confira sempre o pedido recebido.** A mensagem do WhatsApp é montada no aparelho
+do cliente e pode ser alterada: compare preços, cupom e total com o cardápio
+antes de aceitar.
+
 A lógica está em `src/lib/coupon.ts` (`isExpired`) e o schema em
 `src/content/cupom-schema.ts` (normaliza a hora para `HH:mm`).
 

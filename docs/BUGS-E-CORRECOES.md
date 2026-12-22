@@ -203,15 +203,30 @@ otimização não processa.
 **Blindagem:** `tests/cms-config.test.ts` tem um teste que lê o `config.yml`
 real e falha se o `accept` voltar a ser uma lista (`typeof === 'string'`).
 
-> ⚠️ **Risco que continua em aberto (decisão do dono do projeto):** enquanto o
-> `<script>` de `src/pages/admin/index.astro` apontar para a CDN **sem número
-> de versão**, esse tipo de quebra pode acontecer de novo a qualquer momento,
-> sem aviso e sem commit. Fixar a versão (ex.:
-> `https://unpkg.com/@sveltia/cms@X.Y.Z/dist/sveltia-cms.js`) elimina a
-> surpresa, com o custo de precisar atualizar à mão para receber correções.
-> **Não fixei um número aqui de propósito:** este ambiente não alcança a CDN
-> para conferir qual é a versão boa mais recente, e chutar uma versão que não
-> existe derrubaria o painel por completo — pior que o problema original.
+**Versão fixa (2026-12-22):** o painel agora carrega uma versão exata do
+Sveltia, com `integrity` (SRI). Se o arquivo da CDN mudar, o navegador recusa o
+script. `tests/admin-sveltia.test.ts` falha se a versão voltar a ficar solta ou
+se o `integrity` sumir. Limite: o painel baixa partes extras da mesma versão, e
+o `integrity` cobre só o arquivo principal.
+
+**Como atualizar o Sveltia** (o Dependabot não enxerga este link):
+
+1. Escolha uma versão com alguns dias de publicada e leia as
+   [notas](https://github.com/sveltia/sveltia-cms/releases) e os
+   [avisos de segurança](https://github.com/sveltia/sveltia-cms/security/advisories).
+2. Calcule a impressão digital do arquivo:
+
+   ```bash
+   V=X.Y.Z
+   curl -sf "https://unpkg.com/@sveltia/cms@$V/dist/sveltia-cms.js" \
+     | openssl dgst -sha384 -binary | base64 -w0
+   ```
+
+3. Em `src/pages/admin/index.astro`, troque **juntos** o número da versão e o
+   valor depois de `sha384-`.
+4. Rode `npm test`. Depois, gere a demonstração com
+   `PUBLIC_DEMO_MODE=true npm run build && npm run preview`, abra `/admin/` e
+   confira se produtos, cupons e configurações aparecem.
 
 ---
 
