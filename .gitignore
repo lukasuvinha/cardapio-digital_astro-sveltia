@@ -18,3 +18,5 @@ pnpm-debug.log*
 # macOS / editores
 .DS_Store
 .vscode/
+# relatorios e planejamento internos (o repositorio e publico)
+claude-outputs/
