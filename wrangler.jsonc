@@ -12,6 +12,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cardapio-digital",
   "compatibility_date": "2025-07-01",
+  // Exigido pelo `wrangler preview` (previa de cada branch, Wrangler 4.135+).
+  // Vazio porque o site nao usa bindings nem variaveis. A URL da previa e
+  // PUBLICA. Docs: https://developers.cloudflare.com/workers/previews/configuration/
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // src/pages/404.astro gera dist/404.html, usado para rotas nao
