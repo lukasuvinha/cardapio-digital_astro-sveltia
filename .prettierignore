@@ -4,4 +4,3 @@ node_modules/
 .wrangler/
 package-lock.json
 claude-outputs/
-relatorios/
