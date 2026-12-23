@@ -44,15 +44,15 @@
   --font-body: 'Roboto', 'Segoe UI', system-ui, sans-serif;
 
   /* Escala de texto (celular / desktop >= 768px) */
-  --fs-page-title: 30px;      /* "Cardapio", titulos de pagina */
+  --fs-page-title: 30px; /* "Cardapio", titulos de pagina */
   --fs-page-title-lg: 48px;
-  --fs-detail-title: 24px;    /* nome no detalhe do produto */
+  --fs-detail-title: 24px; /* nome no detalhe do produto */
   --fs-detail-title-lg: 30px;
-  --fs-store: 20px;           /* nome da loja na barra superior */
+  --fs-store: 20px; /* nome da loja na barra superior */
   --fs-price: 18px;
   --fs-price-lg: 20px;
   --fs-body: 15px;
-  --fs-label: 13px;           /* rotulos, chips, categoria */
+  --fs-label: 13px; /* rotulos, chips, categoria */
   --fs-button: 17px;
   --fw-head: 600;
   --fw-strong: 700;
@@ -64,17 +64,17 @@
   --sheet-inset: 24px;
 
   /* Raios */
-  --r-badge: 8px;             /* selos ("Esgotado") */
-  --r-field: 12px;            /* campos, chips, snackbar */
-  --r-chip-on: 16px;          /* chip selecionado (raio maior) */
-  --r-icon: 14px;             /* icone quadrado da loja / da fornada */
-  --r-img-sm: 18px;           /* miniaturas */
-  --r-img: 20px;              /* fotos */
+  --r-badge: 8px; /* selos ("Esgotado") */
+  --r-field: 12px; /* campos, chips, snackbar */
+  --r-chip-on: 16px; /* chip selecionado (raio maior) */
+  --r-icon: 14px; /* icone quadrado da loja / da fornada */
+  --r-img-sm: 18px; /* miniaturas */
+  --r-img: 20px; /* fotos */
   --r-card: 24px;
-  --r-sheet: 28px;            /* sheets, drawer, dialog, banner */
-  --r-hero: 32px;             /* cantos inferiores do bloco do topo */
+  --r-sheet: 28px; /* sheets, drawer, dialog, banner */
+  --r-hero: 32px; /* cantos inferiores do bloco do topo */
   --r-hero-lg: 40px;
-  --r-pill: 999px;            /* botoes */
+  --r-pill: 999px; /* botoes */
   --r-round: 50%;
 
   /* Tamanhos minimos de toque e dos botoes de acao */
@@ -82,15 +82,15 @@
   --btn-h: 58px;
 
   /* Movimento (Material 3) */
-  --ease-emph: cubic-bezier(0.2, 0, 0, 1);         /* chips, cores, estados */
-  --ease-in: cubic-bezier(0.05, 0.7, 0.1, 1);      /* entrada: abrir, cascata */
-  --ease-out: cubic-bezier(0.3, 0, 0.8, 0.15);     /* saida: fechar */
+  --ease-emph: cubic-bezier(0.2, 0, 0, 1); /* chips, cores, estados */
+  --ease-in: cubic-bezier(0.05, 0.7, 0.1, 1); /* entrada: abrir, cascata */
+  --ease-out: cubic-bezier(0.3, 0, 0.8, 0.15); /* saida: fechar */
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* mola: FAB, contador, toque */
   --dur-emph: 350ms;
   --dur-in: 500ms;
   --dur-out: 220ms;
   --dur-spring: 500ms;
-  --stagger: 45ms;            /* atraso da cascata dos cards */
+  --stagger: 45ms; /* atraso da cascata dos cards */
 
   /* Anel interno dos campos (foco / erro) */
   --ring-focus: inset 0 0 0 1px var(--primary);
@@ -105,43 +105,43 @@
 
 /* ---- Modo CLARO (padrao) ------------------------------------------------ */
 :root {
-  --cta: #D6204F;
-  --on-cta: #FFFFFF;
+  --cta: #d6204f;
+  --on-cta: #ffffff;
   --cta-glow: rgba(214, 32, 79, 0.5);
   --ok: #188038;
-  --on-ok: #FFFFFF;
-  --ok-c: #C4EED0;
-  --ok-text: #146C2E;
-  --primary: #B02F13;
-  --hl: #FFB82E;
-  --on-hl: #2A1800;
-  --t-c: #FFDF9E;
-  --on-t-c: #261A00;
-  --t: #7C5800;
-  --hero: #FFD9DF;
-  --on-hero: #3B0B17;
-  --s-c: #F7DED7;
-  --on-s-c: #2C1510;
-  --inv-sf: #392E2B;
-  --inv-on-sf: #FFEDE8;
-  --sf: #FFF8F5;
-  --sf-lowest: #FFFFFF;
-  --sf-low: #FCF1EC;
-  --sf-high: #F1E5E0;
-  --sf-highest: #EBDFDA;
+  --on-ok: #ffffff;
+  --ok-c: #c4eed0;
+  --ok-text: #146c2e;
+  --primary: #b02f13;
+  --hl: #ffb82e;
+  --on-hl: #2a1800;
+  --t-c: #ffdf9e;
+  --on-t-c: #261a00;
+  --t: #7c5800;
+  --hero: #ffd9df;
+  --on-hero: #3b0b17;
+  --s-c: #f7ded7;
+  --on-s-c: #2c1510;
+  --inv-sf: #392e2b;
+  --inv-on-sf: #ffede8;
+  --sf: #fff8f5;
+  --sf-lowest: #ffffff;
+  --sf-low: #fcf1ec;
+  --sf-high: #f1e5e0;
+  --sf-highest: #ebdfda;
   --on-sf: #231917;
-  --on-sf-v: #53433F;
-  --ol: #85736E;
-  --ol-v: #D8C2BC;
-  --err: #BA1A1A;
+  --on-sf-v: #53433f;
+  --ol: #85736e;
+  --ol-v: #d8c2bc;
+  --err: #ba1a1a;
   --on-disabled: rgba(35, 25, 23, 0.38);
 
   /* Cores por categoria (card, chip e detalhe) */
-  --c-neutro: #F1E5E0;
-  --c-morango: #FFE1E7;
-  --c-caramelo: #FCE5CC;
-  --c-cacau: #F1DFD3;
-  --c-baunilha: #FFF0C2;
+  --c-neutro: #f1e5e0;
+  --c-morango: #ffe1e7;
+  --c-caramelo: #fce5cc;
+  --c-cacau: #f1dfd3;
+  --c-baunilha: #fff0c2;
 
   /* Sombras e camadas */
   --scrim: rgba(35, 25, 23, 0.42);
@@ -154,40 +154,40 @@
 
 /* ---- Modo ESCURO -------------------------------------------------------- */
 :root[data-theme='dark'] {
-  --cta: #D6204F;
-  --on-cta: #FFFFFF;
+  --cta: #d6204f;
+  --on-cta: #ffffff;
   --cta-glow: rgba(214, 32, 79, 0.6);
   --ok: #188038;
-  --on-ok: #FFFFFF;
-  --ok-c: #0B4A22;
-  --ok-text: #7DD99A;
-  --primary: #FFB4A1;
-  --hl: #FFB82E;
-  --on-hl: #2A1800;
-  --t-c: #5C4200;
-  --on-t-c: #FFDF9E;
-  --t: #F9BD3E;
-  --hero: #3E1821;
-  --on-hero: #FFD9DF;
-  --s-c: #5D3F38;
-  --on-s-c: #FFDAD2;
-  --inv-sf: #F1DFDA;
-  --inv-on-sf: #392E2B;
-  --sf: #1A110F;
-  --sf-lowest: #140C0A;
+  --on-ok: #ffffff;
+  --ok-c: #0b4a22;
+  --ok-text: #7dd99a;
+  --primary: #ffb4a1;
+  --hl: #ffb82e;
+  --on-hl: #2a1800;
+  --t-c: #5c4200;
+  --on-t-c: #ffdf9e;
+  --t: #f9bd3e;
+  --hero: #3e1821;
+  --on-hero: #ffd9df;
+  --s-c: #5d3f38;
+  --on-s-c: #ffdad2;
+  --inv-sf: #f1dfda;
+  --inv-on-sf: #392e2b;
+  --sf: #1a110f;
+  --sf-lowest: #140c0a;
   --sf-low: #231917;
   --sf-high: #322825;
-  --sf-highest: #3D3230;
-  --on-sf: #F1DFDA;
-  --on-sf-v: #D8C2BC;
-  --ol: #A08C87;
-  --ol-v: #53433F;
-  --err: #FFB4AB;
+  --sf-highest: #3d3230;
+  --on-sf: #f1dfda;
+  --on-sf-v: #d8c2bc;
+  --ol: #a08c87;
+  --ol-v: #53433f;
+  --err: #ffb4ab;
   --on-disabled: rgba(241, 223, 218, 0.38);
   --c-neutro: #322825;
-  --c-morango: #45202A;
-  --c-caramelo: #46301B;
-  --c-cacau: #3C2A21;
+  --c-morango: #45202a;
+  --c-caramelo: #46301b;
+  --c-cacau: #3c2a21;
   --c-baunilha: #433716;
   --scrim: rgba(0, 0, 0, 0.6);
   --shine: inset 0 1px 0 rgba(255, 255, 255, 0.22);
@@ -200,40 +200,40 @@
 /* Fallback sem JS: segue o sistema. MANTENHA IGUAL ao bloco acima. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']):not([data-theme='dark']) {
-    --cta: #D6204F;
-    --on-cta: #FFFFFF;
+    --cta: #d6204f;
+    --on-cta: #ffffff;
     --cta-glow: rgba(214, 32, 79, 0.6);
     --ok: #188038;
-    --on-ok: #FFFFFF;
-    --ok-c: #0B4A22;
-    --ok-text: #7DD99A;
-    --primary: #FFB4A1;
-    --hl: #FFB82E;
-    --on-hl: #2A1800;
-    --t-c: #5C4200;
-    --on-t-c: #FFDF9E;
-    --t: #F9BD3E;
-    --hero: #3E1821;
-    --on-hero: #FFD9DF;
-    --s-c: #5D3F38;
-    --on-s-c: #FFDAD2;
-    --inv-sf: #F1DFDA;
-    --inv-on-sf: #392E2B;
-    --sf: #1A110F;
-    --sf-lowest: #140C0A;
+    --on-ok: #ffffff;
+    --ok-c: #0b4a22;
+    --ok-text: #7dd99a;
+    --primary: #ffb4a1;
+    --hl: #ffb82e;
+    --on-hl: #2a1800;
+    --t-c: #5c4200;
+    --on-t-c: #ffdf9e;
+    --t: #f9bd3e;
+    --hero: #3e1821;
+    --on-hero: #ffd9df;
+    --s-c: #5d3f38;
+    --on-s-c: #ffdad2;
+    --inv-sf: #f1dfda;
+    --inv-on-sf: #392e2b;
+    --sf: #1a110f;
+    --sf-lowest: #140c0a;
     --sf-low: #231917;
     --sf-high: #322825;
-    --sf-highest: #3D3230;
-    --on-sf: #F1DFDA;
-    --on-sf-v: #D8C2BC;
-    --ol: #A08C87;
-    --ol-v: #53433F;
-    --err: #FFB4AB;
+    --sf-highest: #3d3230;
+    --on-sf: #f1dfda;
+    --on-sf-v: #d8c2bc;
+    --ol: #a08c87;
+    --ol-v: #53433f;
+    --err: #ffb4ab;
     --on-disabled: rgba(241, 223, 218, 0.38);
     --c-neutro: #322825;
-    --c-morango: #45202A;
-    --c-caramelo: #46301B;
-    --c-cacau: #3C2A21;
+    --c-morango: #45202a;
+    --c-caramelo: #46301b;
+    --c-cacau: #3c2a21;
     --c-baunilha: #433716;
     --scrim: rgba(0, 0, 0, 0.6);
     --shine: inset 0 1px 0 rgba(255, 255, 255, 0.22);

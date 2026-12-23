@@ -10,7 +10,11 @@ import type { Product } from '../src/data/menu-helpers';
 import { SITE_NAME } from '../src/config/site';
 
 const produto: Product = {
-  id: 'p1', nome: 'Brownie', preco: 14, categoria: 'Brownie', disponivel: true,
+  id: 'p1',
+  nome: 'Brownie',
+  preco: 14,
+  categoria: 'Brownie',
+  disponivel: true,
   foto: '/uploads/brownie.webp',
 };
 

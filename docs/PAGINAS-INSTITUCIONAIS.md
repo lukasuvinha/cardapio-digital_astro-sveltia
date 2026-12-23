@@ -33,14 +33,14 @@ Pedidos de terça a sábado, das 9h às 18h
 O ano do © é o do build (o site é estático, então ele atualiza a cada
 publicação).
 
-| Linha | De onde vem | Some quando |
-|---|---|---|
-| Nome · slogan | `SITE_NAME`, `SITE_TAGLINE` em `src/config/site.ts` | — |
-| Ícones das redes sociais | Painel: **Configurações → Rodapé → Redes sociais** | nenhuma rede ligada com link |
-| Sobre · Contato | fixo | — |
-| © ano e nome da loja | `SITE_NAME` | — |
-| Horário de pedidos | Painel: **Configurações → Rodapé** | chave "Mostrar horário de pedidos" desligada, ou texto vazio |
-| Crédito do desenvolvedor | `DEV_NAME`, `DEV_URL` | `DEV_CREDIT_ENABLED = false` |
+| Linha                    | De onde vem                                         | Some quando                                                  |
+| ------------------------ | --------------------------------------------------- | ------------------------------------------------------------ |
+| Nome · slogan            | `SITE_NAME`, `SITE_TAGLINE` em `src/config/site.ts` | —                                                            |
+| Ícones das redes sociais | Painel: **Configurações → Rodapé → Redes sociais**  | nenhuma rede ligada com link                                 |
+| Sobre · Contato          | fixo                                                | —                                                            |
+| © ano e nome da loja     | `SITE_NAME`                                         | —                                                            |
+| Horário de pedidos       | Painel: **Configurações → Rodapé**                  | chave "Mostrar horário de pedidos" desligada, ou texto vazio |
+| Crédito do desenvolvedor | `DEV_NAME`, `DEV_URL`                               | `DEV_CREDIT_ENABLED = false`                                 |
 
 Os ícones são **desenhos de traço genéricos** (`src/components/SocialIcon.astro`),
 não os logos das marcas; cada link tem `aria-label` ("Instagram da Doceria
@@ -62,6 +62,7 @@ Em **Configurações → Rodapé** (`src/content/configuracoes/rodape.json`):
 
   Desligado, a linha some; os dias e horas continuam salvos para quando
   religar. A regra fica em `textoHorario` (`src/content/rodape-schema.ts`).
+
 - **Redes sociais** — uma lista: em cada item, escolha a **rede** (Instagram,
   TikTok, Facebook, Pinterest, X, YouTube ou Threads), cole o **link do
   perfil** e use **Mostrar no site** para ligar ou esconder sem apagar.
@@ -132,18 +133,18 @@ editados no painel (acima).
 
 ## Onde fica cada coisa no código
 
-| O quê | Arquivo |
-|---|---|
-| Rodapé (marca, ícones, links, horário, crédito) | `src/components/Footer.astro` |
-| Horário e redes (schema, regras e leitura) | `src/content/rodape-schema.ts`, `src/data/rodape.ts` |
-| Ícones de traço (redes, WhatsApp, GitHub, LinkedIn) | `src/components/SocialIcon.astro` |
-| Botão de link (ícone + rótulo) | `src/components/ContactButton.astro` |
-| Página Sobre | `src/pages/sobre.astro` |
-| Página Contato | `src/pages/contato.astro` |
-| Conteúdo editável (schemas e leitura) | `src/content/paginas-schema.ts`, `src/data/paginas.ts` |
-| Campos do painel | `public/admin/config.yml`, Configurações → "sobre", "contato" e "rodape" |
-| Página Desenvolvedor (desativada) | `src/pages/_desenvolvedor.astro` |
-| Número do WhatsApp e crédito | `src/config/site.ts` |
+| O quê                                               | Arquivo                                                                  |
+| --------------------------------------------------- | ------------------------------------------------------------------------ |
+| Rodapé (marca, ícones, links, horário, crédito)     | `src/components/Footer.astro`                                            |
+| Horário e redes (schema, regras e leitura)          | `src/content/rodape-schema.ts`, `src/data/rodape.ts`                     |
+| Ícones de traço (redes, WhatsApp, GitHub, LinkedIn) | `src/components/SocialIcon.astro`                                        |
+| Botão de link (ícone + rótulo)                      | `src/components/ContactButton.astro`                                     |
+| Página Sobre                                        | `src/pages/sobre.astro`                                                  |
+| Página Contato                                      | `src/pages/contato.astro`                                                |
+| Conteúdo editável (schemas e leitura)               | `src/content/paginas-schema.ts`, `src/data/paginas.ts`                   |
+| Campos do painel                                    | `public/admin/config.yml`, Configurações → "sobre", "contato" e "rodape" |
+| Página Desenvolvedor (desativada)                   | `src/pages/_desenvolvedor.astro`                                         |
+| Número do WhatsApp e crédito                        | `src/config/site.ts`                                                     |
 
 ## Testes
 

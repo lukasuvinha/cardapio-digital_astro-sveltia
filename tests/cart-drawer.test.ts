@@ -6,6 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import CartDrawer from '../src/components/CartDrawer.astro';
+import { LIMITES_PEDIDO } from '../src/lib/whatsapp';
 
 describe('CartDrawer — entrega/retirada', () => {
   it('com a config padrao (ambas habilitadas), mostra o seletor Retirada/Entrega', async () => {
@@ -16,5 +17,15 @@ describe('CartDrawer — entrega/retirada', () => {
     expect(html).toContain('>Entrega<');
     // linhas de taxa de entrega existem no DOM, mas comecam ocultas
     expect(html).toContain('data-taxa-row');
+  });
+});
+
+describe('CartDrawer — tamanho dos campos', () => {
+  it('todo campo do pedido tem maxlength igual ao limite da mensagem', async () => {
+    const html = await (await AstroContainer.create()).renderToString(CartDrawer, {});
+    for (const [campo, limite] of Object.entries(LIMITES_PEDIDO)) {
+      const tag = html.match(new RegExp(`<(?:input|textarea)[^>]*name="${campo}"[^>]*>`))?.[0] ?? '';
+      expect(tag, campo).toContain(`maxlength="${limite}"`);
+    }
   });
 });

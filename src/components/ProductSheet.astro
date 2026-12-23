@@ -20,24 +20,40 @@ const { products, cores } = Astro.props;
 
 <div class="cd-sheet" data-detail-root>
   <div class="cd-sheet__scrim" data-modal-close></div>
-  <section class="cd-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="cd-detail-title" data-detail-panel data-cor="neutro">
+  <section
+    class="cd-sheet__panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cd-detail-title"
+    data-detail-panel
+    data-cor="neutro"
+  >
     <div class="cd-sheet__handle" aria-hidden="true"></div>
     <!-- faixa invisivel de 48px no topo: pega para arrastar e fechar (celular) -->
     <div class="cd-sheet__grab" data-sheet-grab aria-hidden="true"></div>
     <button class="cd-sheet__close cd-state" type="button" data-modal-close aria-label="Fechar detalhe do produto">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
     </button>
     <div class="cd-sheet__body" data-detail-slot></div>
   </section>
 </div>
 
-{
-  products.map((p) => (
-    <template data-detail-template={p.id} data-cor={cores[p.categoria] ?? 'neutro'}>
-      <ProductDetail product={p} headingLevel={2} headingId="cd-detail-title" loading="lazy" />
-    </template>
-  ))
-}
+{products.map((p) => (
+  <template data-detail-template={p.id} data-cor={cores[p.categoria] ?? 'neutro'}>
+    <ProductDetail product={p} headingLevel={2} headingId="cd-detail-title" loading="lazy" />
+  </template>
+))}
 
 <script>
   import { createModal } from '../lib/modal';

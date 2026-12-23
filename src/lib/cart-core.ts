@@ -25,17 +25,28 @@ export interface CartLine {
   lineTotal: number;
 }
 
-/** Adiciona `qty` unidades de um produto (default 1). Ignora qty <= 0. */
-export function addItem(cart: Cart, id: string, qty = 1): Cart {
-  if (qty <= 0) return { ...cart };
-  return { ...cart, [id]: (cart[id] ?? 0) + qty };
+/** Maximo de unidades de um mesmo item por pedido. */
+export const MAX_POR_ITEM = 99;
+
+/** Quantidade inteira entre 0 e MAX_POR_ITEM; valor estranho (NaN, infinito) vira 0. */
+export function quantidadeValida(qty: number): number {
+  if (!Number.isFinite(qty) || qty <= 0) return 0;
+  return Math.min(Math.floor(qty), MAX_POR_ITEM);
 }
 
-/** Define a quantidade exata de um item; qty <= 0 remove o item. */
+/** Adiciona `qty` unidades de um produto (default 1). Ignora qty <= 0. */
+export function addItem(cart: Cart, id: string, qty = 1): Cart {
+  const n = quantidadeValida(qty);
+  if (n === 0) return { ...cart };
+  return setQty(cart, id, (cart[id] ?? 0) + n);
+}
+
+/** Define a quantidade de um item (ate MAX_POR_ITEM); qty <= 0 remove o item. */
 export function setQty(cart: Cart, id: string, qty: number): Cart {
   const next = { ...cart };
-  if (qty <= 0) delete next[id];
-  else next[id] = qty;
+  const n = quantidadeValida(qty);
+  if (n === 0) delete next[id];
+  else next[id] = n;
   return next;
 }
 

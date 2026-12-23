@@ -6,13 +6,11 @@ import { demoAtivo } from '../config/demo';
 const demo = demoAtivo();
 ---
 
-{
-  demo && (
-    <p class="cd-demo-banner" role="note">
-      Loja de demonstração · os pedidos não são enviados
-    </p>
-  )
-}
+{demo && (
+  <p class="cd-demo-banner" role="note">
+    Loja de demonstração · os pedidos não são enviados
+  </p>
+)}
 
 <style>
   .cd-demo-banner {

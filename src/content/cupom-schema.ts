@@ -31,4 +31,5 @@ export const cupomBaseSchema = z.object({
     }),
 });
 
+/** @public tipo do schema, para quem adaptar o template (o Knip nao acusa) */
 export type CupomBase = z.infer<typeof cupomBaseSchema>;

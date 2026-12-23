@@ -26,15 +26,24 @@ const { product, cor } = Astro.props;
 const temFoto = productHasPhoto(product);
 ---
 
-<BaseLayout
-  title={`${product.nome} · ${SITE_NAME}`}
-  description={product.descricao ?? product.nome}
->
+<BaseLayout title={`${product.nome} · ${SITE_NAME}`} description={product.descricao ?? product.nome}>
   <Header />
 
   <main class="cd-detail">
     <a class="cd-detail__back" href="/">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
       Voltar ao cardápio
     </a>
 
@@ -44,19 +53,34 @@ const temFoto = productHasPhoto(product);
     </div>
   </main>
 
-  {
-    temFoto && (
-      <div class="cd-lightbox" data-lightbox>
-        <div class="cd-lightbox__scrim" data-modal-close />
-        <div class="cd-lightbox__panel" role="dialog" aria-modal="true" aria-label={`Foto de ${product.nome}`} data-lightbox-panel>
-          <button class="cd-lightbox__close cd-state" type="button" data-modal-close aria-label="Fechar imagem">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-          </button>
-          <img class="cd-lightbox__img" src={product.foto} alt={`Foto de ${product.nome}`} data-modal-close />
-        </div>
+  {temFoto && (
+    <div class="cd-lightbox" data-lightbox>
+      <div class="cd-lightbox__scrim" data-modal-close />
+      <div
+        class="cd-lightbox__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Foto de ${product.nome}`}
+        data-lightbox-panel
+      >
+        <button class="cd-lightbox__close cd-state" type="button" data-modal-close aria-label="Fechar imagem">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <img class="cd-lightbox__img" src={product.foto} alt={`Foto de ${product.nome}`} data-modal-close />
       </div>
-    )
-  }
+    </div>
+  )}
 
   <Footer />
 

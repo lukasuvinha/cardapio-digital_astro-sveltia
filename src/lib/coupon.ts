@@ -36,8 +36,7 @@ const norm = (s: string) => (s || '').trim().toUpperCase();
 
 /** Calcula o desconto em reais para um cupom sobre um subtotal. */
 export function computeDesconto(coupon: Coupon, subtotal: number): number {
-  const bruto =
-    coupon.tipo === 'percentual' ? subtotal * (coupon.valor / 100) : coupon.valor;
+  const bruto = coupon.tipo === 'percentual' ? subtotal * (coupon.valor / 100) : coupon.valor;
   // nunca menor que 0 nem maior que o proprio subtotal
   return round2(Math.max(0, Math.min(bruto, subtotal)));
 }
@@ -50,6 +49,18 @@ function horaCompleta(h: string): string | null {
   return `${hh}:${m[2]}:${m[3] ?? '00'}`;
 }
 
+/** true so para uma data real em YYYY-MM-DD (o JS aceitaria 30/02 como 02/03). */
+function dataExiste(dia: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dia)) return false;
+  const d = new Date(`${dia}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === dia;
+}
+
+/** true se o valor do desconto faz sentido (percentual: ate 100). */
+function valorPossivel({ tipo, valor }: Coupon): boolean {
+  return Number.isFinite(valor) && valor > 0 && (tipo !== 'percentual' || valor <= 100);
+}
+
 /**
  * true se o cupom ja passou da validade.
  * Sem `hora`: vale ate o FIM do dia da validade (23:59:59).
@@ -59,10 +70,26 @@ export function isExpired(coupon: Coupon, now: Date = new Date()): boolean {
   if (!coupon.validade) return false; // sem validade definida = nao expira
   // usa so a parte da data (YYYY-MM-DD), mesmo se vier com horario/fuso.
   const dia = String(coupon.validade).slice(0, 10);
+  // Na duvida, NEGA: data em formato errado conta como vencida. (Antes contava
+  // como "nao expira", e o desconto valia para sempre.)
+  if (!dataExiste(dia)) return true;
   const hora = (coupon.hora && horaCompleta(coupon.hora)) || '23:59:59';
   const fim = new Date(`${dia}T${hora}`);
-  if (Number.isNaN(fim.getTime())) return false; // data invalida: nao trava
+  if (Number.isNaN(fim.getTime())) return true; // hora impossivel (ex.: 27:80): nega
   return now.getTime() > fim.getTime();
+}
+
+// O build roda em UTC e a loja pode estar ate 12h atras. Sem esta folga, um
+// build a noite tiraria do site um cupom que ainda vale no dia da loja.
+const FOLGA_FUSO_MS = 12 * 60 * 60 * 1000;
+
+/**
+ * Cupons que podem ir para o HTML do site: tira os vencidos e os invalidos.
+ * Quem decide a hora exata continua sendo isExpired, no navegador.
+ */
+export function cuponsPublicaveis(cupons: Coupon[], agora: Date = new Date()): Coupon[] {
+  const comFolga = new Date(agora.getTime() - FOLGA_FUSO_MS);
+  return cupons.filter((c) => valorPossivel(c) && !isExpired(c, comFolga));
 }
 
 /** Encontra um cupom pelo codigo (case-insensitive, ignora espacos). */
@@ -87,7 +114,8 @@ export function applyCoupon(
   if (!codigo) return { ok: false, motivo: 'vazio' };
 
   const coupon = findCoupon(cupons, codigo);
-  if (!coupon) return { ok: false, motivo: 'inexistente' };
+  // valor impossivel (ex.: 1000%) e erro de cadastro: o cupom nao vale
+  if (!coupon || !valorPossivel(coupon)) return { ok: false, motivo: 'inexistente' };
   // ja usado neste navegador tem prioridade sobre "expirado" (mensagem mais util)
   if (jaUsados.some((c) => norm(c) === codigo)) return { ok: false, motivo: 'ja_usado' };
   if (isExpired(coupon, now)) return { ok: false, motivo: 'expirado' };

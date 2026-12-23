@@ -74,7 +74,17 @@ a:hover {
 /* Sem o realce azul/cinza do toque (iOS/Android) em links e clicaveis — o
    retorno visual do toque e a camada de estado do proprio design
    (.cd-state). Especificidade zero, como o reset de botao abaixo. */
-:where(a, button, label, summary, [role='button'], [tabindex], [data-open-detail], [data-add-to-cart], [data-open-cart]) {
+:where(
+  a,
+  button,
+  label,
+  summary,
+  [role='button'],
+  [tabindex],
+  [data-open-detail],
+  [data-add-to-cart],
+  [data-open-cart]
+) {
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -102,7 +112,9 @@ img {
   display: block;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-head);
   font-weight: var(--fw-head);
   margin: 0;
@@ -287,7 +299,9 @@ h1, h2, h3 {
   background: var(--sf-lowest);
   color: var(--on-sf);
   font-size: 16px; /* 16px evita o zoom automatico do iOS */
-  transition: border-color var(--dur-emph) var(--ease-emph), box-shadow var(--dur-emph) var(--ease-emph);
+  transition:
+    border-color var(--dur-emph) var(--ease-emph),
+    box-shadow var(--dur-emph) var(--ease-emph);
 }
 .cd-field__input::placeholder {
   color: var(--on-sf-v);
@@ -325,7 +339,9 @@ textarea.cd-field__input {
   color: var(--on-sf);
   font-size: 14px;
   font-weight: var(--fw-label);
-  transition: background-color var(--dur-emph) var(--ease-emph), color var(--dur-emph) var(--ease-emph);
+  transition:
+    background-color var(--dur-emph) var(--ease-emph),
+    color var(--dur-emph) var(--ease-emph);
 }
 .cd-seg__opt + .cd-seg__opt {
   border-left: 1px solid var(--ol);
@@ -335,7 +351,9 @@ textarea.cd-field__input {
   width: 0;
   opacity: 0;
   overflow: hidden;
-  transition: width var(--dur-emph) var(--ease-emph), opacity var(--dur-emph) var(--ease-emph);
+  transition:
+    width var(--dur-emph) var(--ease-emph),
+    opacity var(--dur-emph) var(--ease-emph);
 }
 .cd-seg__opt[aria-pressed='true'] {
   background: var(--s-c);

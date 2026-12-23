@@ -7,6 +7,7 @@ import PageHero from '../components/PageHero.astro';
 import { SITE_NAME } from '../config/site';
 import { getSobrePagina } from '../data/paginas';
 import { paragrafos } from '../content/paginas-schema';
+import { productHasPhoto } from '../data/menu-helpers';
 
 // Pagina "Sobre". O conteudo (foto opcional e texto em tom pessoal) e
 // editado no CMS em Configuracoes -> Pagina Sobre
@@ -22,43 +23,42 @@ const textos = paragrafos(sobre.texto);
 // texto do botao FIXO (o campo editavel "chamada" foi desativado no CMS).
 // ANTES: const chamada = sobre.chamada ?? 'Ver Cardápio';
 const chamada = 'Ver Cardápio';
+// mesma checagem das fotos de produto: so arquivo do proprio site
+const temFoto = productHasPhoto({ foto: sobre.foto });
 ---
 
-<BaseLayout
-  title={`Sobre · ${SITE_NAME}`}
-  description={`Conheça um pouco da história por trás da ${SITE_NAME}.`}
->
+<BaseLayout title={`Sobre · ${SITE_NAME}`} description={`Conheça um pouco da história por trás da ${SITE_NAME}.`}>
   <Header />
 
   <PageHero eyebrow="Nossa história" title={`Sobre a ${SITE_NAME}`} />
 
   <main class="cd-page cd-sobre">
-    {
-      (sobre.foto || textos.length > 0) && (
-        <article class="cd-page__card cd-sobre__card">
-          {sobre.foto && (
-            <img
-              class="cd-sobre__foto"
-              src={sobre.foto}
-              alt={`Foto da ${SITE_NAME}`}
-              width="1200"
-              height="900"
-              loading="eager"
-              decoding="async"
-            />
-          )}
-          {textos.length > 0 && (
-            <div class="cd-sobre__body">
-              {textos.map((p) => (
-                <p>{p}</p>
-              ))}
-            </div>
-          )}
-        </article>
-      )
-    }
+    {(temFoto || textos.length > 0) && (
+      <article class="cd-page__card cd-sobre__card">
+        {temFoto && (
+          <img
+            class="cd-sobre__foto"
+            src={sobre.foto}
+            alt={`Foto da ${SITE_NAME}`}
+            width="1200"
+            height="900"
+            loading="eager"
+            decoding="async"
+          />
+        )}
+        {textos.length > 0 && (
+          <div class="cd-sobre__body">
+            {textos.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        )}
+      </article>
+    )}
 
-    <a class="cd-btn cd-btn--cta" href="/">{chamada}</a>
+    <a class="cd-btn cd-btn--cta" href="/">
+      {chamada}
+    </a>
   </main>
 
   <Footer />

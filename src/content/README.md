@@ -1,6 +1,6 @@
 # src/content
 
-**Content Collections do Astro** (ver `config.ts`).
+**Content Collections do Astro** (ver [`../content.config.ts`](../content.config.ts)).
 
 ## Collection `produtos`
 
@@ -54,16 +54,16 @@ Os componentes/páginas leem via `getProdutos()` em
   Lógica de validade/desconto em [`src/lib/coupon.ts`](../lib/coupon.ts). Ver
   [`docs/CUPONS-E-PEDIDOS.md`](../../docs/CUPONS-E-PEDIDOS.md).
 - **`configuracoes/`** — arquivos singulares editados no painel em
-  **Configurações**. Cada um é uma collection própria em `config.ts` (cada
+  **Configurações**. Cada um é uma collection própria em `src/content.config.ts` (cada
   collection do Astro só aceita um schema):
 
-  | Arquivo | Collection | Schema | O que configura |
-  |---|---|---|---|
-  | `entrega.json` | `configuracoes` | [`configuracoes-schema.ts`](./configuracoes-schema.ts) | Entrega, retirada e taxa |
-  | `fornada.json` | `fornada` | [`fornada-schema.ts`](./fornada-schema.ts) | Aviso de próxima fornada |
-  | `sobre.json` | `sobre` | [`paginas-schema.ts`](./paginas-schema.ts) | Foto e texto da página Sobre |
-  | `contato.json` | `contato` | [`paginas-schema.ts`](./paginas-schema.ts) | "Como encomendar" da página Contato |
-  | `rodape.json` | `rodape` | [`rodape-schema.ts`](./rodape-schema.ts) | Horário de pedidos e redes sociais (rodapé e página Contato) |
+  | Arquivo        | Collection      | Schema                                                 | O que configura                                              |
+  | -------------- | --------------- | ------------------------------------------------------ | ------------------------------------------------------------ |
+  | `entrega.json` | `configuracoes` | [`configuracoes-schema.ts`](./configuracoes-schema.ts) | Entrega, retirada e taxa                                     |
+  | `fornada.json` | `fornada`       | [`fornada-schema.ts`](./fornada-schema.ts)             | Aviso de próxima fornada                                     |
+  | `sobre.json`   | `sobre`         | [`paginas-schema.ts`](./paginas-schema.ts)             | Foto e texto da página Sobre                                 |
+  | `contato.json` | `contato`       | [`paginas-schema.ts`](./paginas-schema.ts)             | "Como encomendar" da página Contato                          |
+  | `rodape.json`  | `rodape`        | [`rodape-schema.ts`](./rodape-schema.ts)               | Horário de pedidos e redes sociais (rodapé e página Contato) |
 
   A pasta também guarda `whatsapp.json`, que **não é lido**: era usado para
   editar o texto do WhatsApp pelo painel, opção desativada a pedido do cliente.

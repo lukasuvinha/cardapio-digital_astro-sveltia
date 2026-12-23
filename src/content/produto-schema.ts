@@ -15,7 +15,8 @@ export const produtoBaseSchema = z.object({
   nome: z.string(),
   descricao: z.string().optional(),
   // preco DEVE ser numero (nao string) — garante calculo correto de subtotal
-  preco: z.number(),
+  // negativo e recusado: descontaria do total do pedido (o painel ja tem min: 0)
+  preco: z.number().min(0),
   categoria: z.string(),
   // se omitido no CMS, assume disponivel
   disponivel: z.boolean().default(true),
@@ -29,4 +30,5 @@ export const produtoBaseSchema = z.object({
   foto: z.string().optional(),
 });
 
+/** @public tipo do schema, para quem adaptar o template (o Knip nao acusa) */
 export type ProdutoBase = z.infer<typeof produtoBaseSchema>;

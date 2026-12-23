@@ -18,13 +18,27 @@ const valor = i >= 0 ? texto.slice(i + 2) : texto;
 
 <div class="cd-fornada" role="status">
   <span class="cd-fornada__icon" aria-hidden="true">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
       <circle cx="12" cy="12" r="8.5"></circle>
       <path d="M12 7.5V12l3 2"></path>
     </svg>
   </span>
   <span class="cd-fornada__texto">
-    {rotulo && <span class="cd-fornada__rotulo">{rotulo}<span class="cd-sr">: </span></span>}
+    {rotulo && (
+      <span class="cd-fornada__rotulo">
+        {rotulo}
+        <span class="cd-sr">: </span>
+      </span>
+    )}
     <span class="cd-fornada__valor">{valor}</span>
   </span>
 </div>

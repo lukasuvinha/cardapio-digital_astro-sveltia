@@ -13,24 +13,20 @@ interface Props {
 const { products, cores = {} } = Astro.props;
 ---
 
-{
-  products.length > 0 ? (
-    <div class="cd-grid">
-      {products.map((product, i) => (
-        <ProductCard product={product} cor={cores[product.categoria]} index={i} />
-      ))}
-    </div>
-  ) : (
-    /* Estado vazio: cardapio sem produtos (ex.: CMS ainda sem cadastro).
+{products.length > 0 ? (
+  <div class="cd-grid">
+    {products.map((product, i) => (
+      <ProductCard product={product} cor={cores[product.categoria]} index={i} />
+    ))}
+  </div>
+) : (
+  /* Estado vazio: cardapio sem produtos (ex.: CMS ainda sem cadastro).
        O site e estatico, entao continua no ar normalmente com esta mensagem. */
-    <div class="cd-grid-empty">
-      <div class="cd-grid-empty__title">Cardápio em atualização</div>
-      <p class="cd-grid-empty__text">
-        Estamos preparando novas delícias. Volte em breve para conferir! 💛
-      </p>
-    </div>
-  )
-}
+  <div class="cd-grid-empty">
+    <div class="cd-grid-empty__title">Cardápio em atualização</div>
+    <p class="cd-grid-empty__text">Estamos preparando novas delícias. Volte em breve para conferir! 💛</p>
+  </div>
+)}
 
 <style>
   .cd-grid {

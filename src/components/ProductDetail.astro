@@ -29,53 +29,85 @@ const Heading = headingLevel === 1 ? 'h1' : 'h2';
   <div class="cd-pdx__media">
     <ProductImage foto={product.foto} alt={`Foto de ${product.nome}`} loading={loading}>
       {!product.disponivel && <span class="cd-pdx__soldout">Esgotado</span>}
-      {
-        zoom && (
-          <button class="cd-pdx__zoom cd-state" type="button" data-zoom aria-label="Ampliar foto">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
-            </svg>
-          </button>
-        )
-      }
+      {zoom && (
+        <button class="cd-pdx__zoom cd-state" type="button" data-zoom aria-label="Ampliar foto">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
+          </svg>
+        </button>
+      )}
     </ProductImage>
   </div>
 
   <div class="cd-pdx__info">
     <span class="cd-pdx__cat">{product.categoria}</span>
-    <Heading class="cd-pdx__name" id={headingId}>{product.nome}</Heading>
+    <Heading class="cd-pdx__name" id={headingId}>
+      {product.nome}
+    </Heading>
     {product.descricao && <p class="cd-pdx__desc">{product.descricao}</p>}
     <div class="cd-pdx__price">{formatPrice(product.preco)}</div>
 
-    {
-      product.disponivel ? (
-        <div class="cd-pdx__actions">
-          <div class="cd-stepper cd-pdx__stepper" data-qty>
-            <button class="cd-stepper__btn cd-state" type="button" data-qty-dec aria-label="Diminuir quantidade">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14" /></svg>
-            </button>
-            <span class="cd-stepper__value" data-qty-value aria-live="polite">1</span>
-            <button class="cd-stepper__btn cd-state" type="button" data-qty-inc aria-label="Aumentar quantidade">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-            </button>
-          </div>
-          <button
-            class="cd-btn cd-btn--cta cd-pdx__add"
-            type="button"
-            data-add-detail={product.id}
-            data-preco={product.preco}
-            data-nome={product.nome}
-          >
-            <span>Adicionar</span>
-            <span aria-hidden="true">·</span>
-            <span data-line-total>{formatPrice(product.preco)}</span>
+    {product.disponivel ? (
+      <div class="cd-pdx__actions">
+        <div class="cd-stepper cd-pdx__stepper" data-qty>
+          <button class="cd-stepper__btn cd-state" type="button" data-qty-dec aria-label="Diminuir quantidade">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+            </svg>
+          </button>
+          <span class="cd-stepper__value" data-qty-value aria-live="polite">
+            1
+          </span>
+          <button class="cd-stepper__btn cd-state" type="button" data-qty-inc aria-label="Aumentar quantidade">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </button>
         </div>
-      ) : (
-        <p class="cd-pdx__off">Este produto está esgotado no momento.</p>
-      )
-    }
+        <button
+          class="cd-btn cd-btn--cta cd-pdx__add"
+          type="button"
+          data-add-detail={product.id}
+          data-preco={product.preco}
+          data-nome={product.nome}
+        >
+          <span>Adicionar</span>
+          <span aria-hidden="true">·</span>
+          <span data-line-total>{formatPrice(product.preco)}</span>
+        </button>
+      </div>
+    ) : (
+      <p class="cd-pdx__off">Este produto está esgotado no momento.</p>
+    )}
   </div>
 </div>
 

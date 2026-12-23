@@ -17,7 +17,8 @@ export const categoriaBaseSchema = z.object({
   cor: z
     .string()
     .optional()
-    .transform((v) => (CORES_CATEGORIA as readonly string[]).includes(v ?? '') ? (v as CorCategoria) : undefined),
+    .transform((v) => ((CORES_CATEGORIA as readonly string[]).includes(v ?? '') ? (v as CorCategoria) : undefined)),
 });
 
+/** @public tipo do schema, para quem adaptar o template (o Knip nao acusa) */
 export type CategoriaBase = z.infer<typeof categoriaBaseSchema>;

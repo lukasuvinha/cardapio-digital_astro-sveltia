@@ -1,0 +1,21 @@
+# Cabecalhos de seguranca (Cloudflare Workers static assets).
+# Docs: https://developers.cloudflare.com/workers/static-assets/headers/
+# Guarda: tests/headers.test.ts
+
+# Todo o site. nosniff: o navegador nao "adivinha" o tipo de um arquivo.
+# Referrer-Policy: outros sites veem so o dominio de origem, nao a pagina.
+# NAO colocar aqui X-Frame-Options/frame-ancestors: o cardapio precisa abrir
+# em iframe (demonstracao, ver README-TEMPLATE.md).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Painel: nenhum site pode exibi-lo em iframe (clickjacking).
+/admin/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+
+# Arquivos enviados: um SVG aberto direto pode conter <script> e rodaria no
+# mesmo endereco do /admin. Isto desliga scripts; em <img> nada muda.
+/uploads/*
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox

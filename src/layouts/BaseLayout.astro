@@ -6,7 +6,7 @@
 import '../styles/theme.css';
 import '../styles/theme-confeitaria.css';
 import '../styles/global.css';
-import { THEME_NAME, THEME_FONTS_URL, THEME_COLOR_LIGHT, THEME_COLOR_DARK } from '../config/theme';
+import { ACTIVE_THEME, THEME_FONTS_URL, THEME_COLOR_LIGHT, THEME_COLOR_DARK } from '../config/theme';
 import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, SITE_OG_IMAGE } from '../config/site';
 import { SCRIPT_TEMA_INICIAL } from '../lib/theme';
 
@@ -17,23 +17,17 @@ interface Props {
   image?: string;
 }
 
-const {
-  title = `${SITE_NAME} · ${SITE_TAGLINE}`,
-  description = SITE_DESCRIPTION,
-  image = SITE_OG_IMAGE,
-} = Astro.props;
+const { title = `${SITE_NAME} · ${SITE_TAGLINE}`, description = SITE_DESCRIPTION, image = SITE_OG_IMAGE } = Astro.props;
 
 // URLs ABSOLUTAS para compartilhamento. Astro.site vem de astro.config.mjs.
 // Se por algum motivo nao estiver definido, cai para caminho relativo (o site
 // continua funcionando; so o preview do link fica sem imagem ate ter dominio).
-const canonicalURL = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site).href
-  : Astro.url.pathname;
+const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
 const ogImageURL = Astro.site ? new URL(image, Astro.site).href : image;
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-ui-theme={THEME_NAME}>
+<html lang="pt-BR" data-ui-theme={ACTIVE_THEME}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -43,8 +37,20 @@ const ogImageURL = Astro.site ? new URL(image, Astro.site).href : image;
     <title>{title}</title>
 
     <!-- Cor da barra do navegador (mobile), acompanhando o tema -->
-    <meta name="theme-color" content={THEME_COLOR_LIGHT} media="(prefers-color-scheme: light)" data-light={THEME_COLOR_LIGHT} data-dark={THEME_COLOR_DARK} />
-    <meta name="theme-color" content={THEME_COLOR_DARK} media="(prefers-color-scheme: dark)" data-light={THEME_COLOR_LIGHT} data-dark={THEME_COLOR_DARK} />
+    <meta
+      name="theme-color"
+      content={THEME_COLOR_LIGHT}
+      media="(prefers-color-scheme: light)"
+      data-light={THEME_COLOR_LIGHT}
+      data-dark={THEME_COLOR_DARK}
+    />
+    <meta
+      name="theme-color"
+      content={THEME_COLOR_DARK}
+      media="(prefers-color-scheme: dark)"
+      data-light={THEME_COLOR_LIGHT}
+      data-dark={THEME_COLOR_DARK}
+    />
 
     <!-- Open Graph (WhatsApp, Facebook, etc.) -->
     <meta property="og:type" content="website" />
@@ -71,17 +77,9 @@ const ogImageURL = Astro.site ? new URL(image, Astro.site).href : image;
          continua funcionando normalmente com o fallback. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href={THEME_FONTS_URL}
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
+    <link rel="preload" as="style" href={THEME_FONTS_URL} onload="this.onload=null;this.rel='stylesheet'" />
     <noscript>
-      <link
-        rel="stylesheet"
-        href={THEME_FONTS_URL}
-      />
+      <link rel="stylesheet" href={THEME_FONTS_URL} />
     </noscript>
 
     <!-- Tema: define data-theme ANTES da pintura para nao piscar (FOUC).

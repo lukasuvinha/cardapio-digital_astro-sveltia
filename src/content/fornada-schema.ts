@@ -32,4 +32,5 @@ export const fornadaConfigBaseSchema = z.object({
     }),
 });
 
+/** @public tipo do schema, para quem adaptar o template (o Knip nao acusa) */
 export type FornadaConfigBase = z.infer<typeof fornadaConfigBaseSchema>;

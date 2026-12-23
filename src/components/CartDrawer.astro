@@ -14,6 +14,7 @@
 // sticky antes do rodape, renderizado pelo Footer).
 import { getProdutos, getCoresCategorias, productHasPhoto } from '../data/menu';
 import { getCupons } from '../data/cupons';
+import { LIMITES_PEDIDO } from '../lib/whatsapp';
 import { getCheckoutConfig } from '../data/checkout-config';
 import { demoAtivo } from '../config/demo';
 
@@ -64,7 +65,8 @@ const demo = demoAtivo();
 // const waConfigJson = JSON.stringify(waConfig).replace(/</g, '\\u003c');
 
 const ambasOpcoes = checkoutConfig.entregaHabilitada && checkoutConfig.retiradaHabilitada;
-const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const check =
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 ---
 
 <!-- O botao flutuante (FAB) e o Snackbar ficam em src/components/CartRail.astro,
@@ -86,12 +88,42 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
   >
     <div class="cd-cart__handle" aria-hidden="true"></div>
     <header class="cd-cart__bar">
-      <button class="cd-cart__icon-btn cd-cart__back cd-state" type="button" data-back-cart aria-label="Voltar ao carrinho">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      <button
+        class="cd-cart__icon-btn cd-cart__back cd-state"
+        type="button"
+        data-back-cart
+        aria-label="Voltar ao carrinho"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
       </button>
-      <h2 class="cd-cart__title" id="cd-cart-title" data-cart-title>Seu carrinho</h2>
+      <h2 class="cd-cart__title" id="cd-cart-title" data-cart-title>
+        Seu carrinho
+      </h2>
       <button class="cd-cart__icon-btn cd-state" type="button" data-modal-close aria-label="Fechar carrinho">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
       </button>
     </header>
 
@@ -119,18 +151,43 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
                   autocapitalize="characters"
                 />
               </label>
-              <button class="cd-btn cd-btn--tonal cd-btn--sm cd-coupon__apply" type="button" data-cupom-apply>Aplicar</button>
+              <button class="cd-btn cd-btn--tonal cd-btn--sm cd-coupon__apply" type="button" data-cupom-apply>
+                Aplicar
+              </button>
             </div>
             <div class="cd-coupon-on" data-coupon-applied hidden>
               <span class="cd-coupon-on__icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" />
+                  <circle cx="7.5" cy="7.5" r="1.5" />
+                </svg>
               </span>
               <span class="cd-coupon-on__text">
                 <strong data-coupon-code></strong>
                 <span data-coupon-desc></span>
               </span>
               <button class="cd-cart__icon-btn cd-state" type="button" data-cupom-remove aria-label="Remover cupom">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
               </button>
             </div>
             <p class="cd-coupon-msg" data-cupom-msg role="status" hidden></p>
@@ -143,10 +200,18 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
                  o seletor nem aparece. -->
             {ambasOpcoes && (
               <div class="cd-cart__group">
-                <span class="cd-field__label" id="cd-fulfillment-label">Como você quer receber?</span>
+                <span class="cd-field__label" id="cd-fulfillment-label">
+                  Como você quer receber?
+                </span>
                 <div class="cd-seg" data-seg="fulfillment" role="group" aria-labelledby="cd-fulfillment-label">
-                  <button type="button" class="cd-seg__opt cd-state" data-value="entrega" aria-pressed="false"><span class="cd-seg__check" aria-hidden="true" set:html={check} /><span>Entrega</span></button>
-                  <button type="button" class="cd-seg__opt cd-state" data-value="retirada" aria-pressed="true"><span class="cd-seg__check" aria-hidden="true" set:html={check} /><span>Retirada</span></button>
+                  <button type="button" class="cd-seg__opt cd-state" data-value="entrega" aria-pressed="false">
+                    <span class="cd-seg__check" aria-hidden="true" set:html={check} />
+                    <span>Entrega</span>
+                  </button>
+                  <button type="button" class="cd-seg__opt cd-state" data-value="retirada" aria-pressed="true">
+                    <span class="cd-seg__check" aria-hidden="true" set:html={check} />
+                    <span>Retirada</span>
+                  </button>
                 </div>
               </div>
             )}
@@ -175,7 +240,20 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
         <footer class="cd-pane__foot">
           <button class="cd-btn cd-btn--cta cd-btn--block" type="button" data-go-checkout aria-disabled="true">
             <span>Continuar</span>
-            <svg class="cd-btn__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            <svg
+              class="cd-btn__arrow"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
           </button>
         </footer>
       </div>
@@ -186,31 +264,69 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
           <form class="cd-form" data-checkout-form novalidate>
             <label class="cd-field">
               <span class="cd-field__label">Nome completo</span>
-              <input class="cd-field__input" type="text" name="nome" autocomplete="name" required />
+              <input
+                class="cd-field__input"
+                type="text"
+                name="nome"
+                autocomplete="name"
+                maxlength={LIMITES_PEDIDO.nome}
+                required
+              />
             </label>
             <label class="cd-field">
               <span class="cd-field__label">Telefone / WhatsApp</span>
-              <input class="cd-field__input" type="tel" name="telefone" autocomplete="tel" inputmode="tel" required />
+              <input
+                class="cd-field__input"
+                type="tel"
+                name="telefone"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength={LIMITES_PEDIDO.telefone}
+                required
+              />
             </label>
             {checkoutConfig.entregaHabilitada && (
               <label class="cd-field" data-address hidden={checkoutConfig.retiradaHabilitada}>
                 <span class="cd-field__label">Endereço de entrega</span>
-                <input class="cd-field__input" type="text" name="endereco" autocomplete="street-address" />
+                <input
+                  class="cd-field__input"
+                  type="text"
+                  name="endereco"
+                  autocomplete="street-address"
+                  maxlength={LIMITES_PEDIDO.endereco}
+                />
               </label>
             )}
 
             <div class="cd-cart__group">
-              <span class="cd-field__label" id="cd-payment-label">Pagamento</span>
+              <span class="cd-field__label" id="cd-payment-label">
+                Pagamento
+              </span>
               <div class="cd-seg" data-seg="payment" role="group" aria-labelledby="cd-payment-label">
-                <button type="button" class="cd-seg__opt cd-state" data-value="pix" aria-pressed="true"><span class="cd-seg__check" aria-hidden="true" set:html={check} /><span>Pix</span></button>
-                <button type="button" class="cd-seg__opt cd-state" data-value="cartao" aria-pressed="false"><span class="cd-seg__check" aria-hidden="true" set:html={check} /><span>Cartão</span></button>
-                <button type="button" class="cd-seg__opt cd-state" data-value="dinheiro" aria-pressed="false"><span class="cd-seg__check" aria-hidden="true" set:html={check} /><span>Dinheiro</span></button>
+                <button type="button" class="cd-seg__opt cd-state" data-value="pix" aria-pressed="true">
+                  <span class="cd-seg__check" aria-hidden="true" set:html={check} />
+                  <span>Pix</span>
+                </button>
+                <button type="button" class="cd-seg__opt cd-state" data-value="cartao" aria-pressed="false">
+                  <span class="cd-seg__check" aria-hidden="true" set:html={check} />
+                  <span>Cartão</span>
+                </button>
+                <button type="button" class="cd-seg__opt cd-state" data-value="dinheiro" aria-pressed="false">
+                  <span class="cd-seg__check" aria-hidden="true" set:html={check} />
+                  <span>Dinheiro</span>
+                </button>
               </div>
             </div>
 
             <label class="cd-field">
               <span class="cd-field__label">Observações (opcional)</span>
-              <textarea class="cd-field__input" name="observacoes" rows="2" placeholder="Alguma preferência ou observação?"></textarea>
+              <textarea
+                class="cd-field__input"
+                name="observacoes"
+                maxlength={LIMITES_PEDIDO.observacoes}
+                rows="2"
+                placeholder="Alguma preferência ou observação?"
+              ></textarea>
             </label>
 
             <div class="cd-summary">
@@ -233,10 +349,25 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
         </div>
 
         <footer class="cd-pane__foot">
-          <p class="cd-pane__hint" data-send-hint>Preencha nome e telefone para enviar.</p>
+          <p class="cd-pane__hint" data-send-hint>
+            Preencha nome e telefone para enviar.
+          </p>
           <button class="cd-btn cd-btn--ok cd-btn--block" type="button" data-send-whatsapp aria-disabled="true">
             <!-- icone generico de mensagem (de proposito, NAO o logo do WhatsApp) -->
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.6A8.5 8.5 0 1 1 21 12Z" /><path d="M8.5 11h7M8.5 14.5h4.5" /></svg>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.6A8.5 8.5 0 1 1 21 12Z" />
+              <path d="M8.5 11h7M8.5 14.5h4.5" />
+            </svg>
             <span>Enviar pedido pelo WhatsApp</span>
           </button>
         </footer>
@@ -248,15 +379,30 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
           <div class="cd-done__badge" aria-hidden="true">
             <span class="cd-done__wave"></span>
             <span class="cd-done__circle">
-              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="cd-done__check" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <svg
+                width="56"
+                height="56"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path class="cd-done__check" d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
             </span>
           </div>
           <h3 class="cd-done__title">Pedido enviado!</h3>
-          <p class="cd-done__num">Pedido <span data-order-number></span></p>
+          <p class="cd-done__num">
+            Pedido <span data-order-number></span>
+          </p>
           <p class="cd-done__text">
             Abrimos o WhatsApp com o seu pedido. É só enviar a mensagem para a gente confirmar. 💛
           </p>
-          <button class="cd-btn cd-btn--tonal" type="button" data-modal-close>Voltar ao cardápio</button>
+          <button class="cd-btn cd-btn--tonal" type="button" data-modal-close>
+            Voltar ao cardápio
+          </button>
           {/* ANTES: o selo da confirmacao mostrava o logo da loja (SITE_LOGO) num
               circulo com borda. Trocado pelo check animado do redesign Material 3.
               Para voltar: <img src={SITE_LOGO} alt={SITE_NAME} /> no lugar de
@@ -267,25 +413,25 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
       <!-- ETAPA "DEMO" (so com PUBLIC_DEMO_MODE=true): a loja de exemplo tem
            WhatsApp ficticio, entao o envio mostra aqui a mensagem exatamente
            como sairia, em vez de abrir o wa.me. -->
-      {
-        demo && (
-          <div class="cd-pane" data-pane="demo">
-            <div class="cd-pane__scroll cd-demo-msg">
-              <h3 class="cd-demo-msg__title" id="cd-demo-msg-title">Esta é a mensagem que a loja receberia</h3>
-              <p class="cd-demo-msg__text">
-                Esta é uma loja de demonstração, então o pedido não foi enviado. Numa loja de verdade, o
-                WhatsApp abriria com esta mensagem pronta para o cliente enviar.
-              </p>
-              <pre class="cd-demo-msg__bubble" aria-labelledby="cd-demo-msg-title" data-demo-message></pre>
-            </div>
-            <footer class="cd-pane__foot">
-              <button class="cd-btn cd-btn--tonal cd-btn--block" type="button" data-modal-close>
-                Voltar ao cardápio
-              </button>
-            </footer>
+      {demo && (
+        <div class="cd-pane" data-pane="demo">
+          <div class="cd-pane__scroll cd-demo-msg">
+            <h3 class="cd-demo-msg__title" id="cd-demo-msg-title">
+              Esta é a mensagem que a loja receberia
+            </h3>
+            <p class="cd-demo-msg__text">
+              Esta é uma loja de demonstração, então o pedido não foi enviado. Numa loja de verdade, o WhatsApp abriria
+              com esta mensagem pronta para o cliente enviar.
+            </p>
+            <pre class="cd-demo-msg__bubble" aria-labelledby="cd-demo-msg-title" data-demo-message></pre>
           </div>
-        )
-      }
+          <footer class="cd-pane__foot">
+            <button class="cd-btn cd-btn--tonal cd-btn--block" type="button" data-modal-close>
+              Voltar ao cardápio
+            </button>
+          </footer>
+        </div>
+      )}
     </div>
   </section>
 </div>
@@ -815,7 +961,7 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
 
 <script>
   import { cartStore } from '../lib/cart-store';
-  import { cartLines, cartTotal, totalCount, type Cart, type CatalogItem } from '../lib/cart-core';
+  import { cartLines, cartTotal, MAX_POR_ITEM, totalCount, type Cart, type CatalogItem } from '../lib/cart-core';
   import {
     buildOrderMessage,
     buildWhatsappUrl,
@@ -831,7 +977,7 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
   import { getCuponsUsados, marcarCupomUsado } from '../lib/coupon-usage';
   import { formatPrice } from '../lib/format';
   import { createModal } from '../lib/modal';
-  import { avisarAdicionado } from '../lib/product-detail';
+  import { adicionarEAvisar } from '../lib/product-detail';
   import { hideSnackbar } from '../lib/snackbar';
   import { ligarArrastoDaSheet } from '../lib/sheet-drag';
   import { WHATSAPP_NUMBER } from '../config/site';
@@ -932,7 +1078,7 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
     // Entrega estiver ligada, o unico valor possivel ja comeca selecionado
     // (nao ha seletor para o cliente trocar).
     const fulfillmentPadrao: Fulfillment = checkoutConfig.retiradaHabilitada ? 'retirada' : 'entrega';
-    let selecionado = { fulfillment: fulfillmentPadrao, payment: 'pix' as Payment };
+    const selecionado = { fulfillment: fulfillmentPadrao, payment: 'pix' as Payment };
     if (addressField) addressField.hidden = selecionado.fulfillment !== 'entrega';
     // codigo do cupom aplicado (null = nenhum). O desconto e recalculado a cada
     // render, pois o subtotal muda quando o cliente altera o carrinho.
@@ -945,7 +1091,10 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
     // ---- abrir / fechar (foco preso, Esc, fundo, volta do foco) ----
     const modal = createModal(root, {
       panel,
-      initialFocus: () => root.querySelector<HTMLElement>('[data-pane][data-state="active"] [data-modal-close], [data-modal-close].cd-cart__icon-btn'),
+      initialFocus: () =>
+        root.querySelector<HTMLElement>(
+          '[data-pane][data-state="active"] [data-modal-close], [data-modal-close].cd-cart__icon-btn',
+        ),
     });
 
     // ---- arrastar para baixo fecha (so no celular, onde a alca aparece) ----
@@ -1055,7 +1204,12 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
         el.textContent = formatPrice(subtotal);
       });
       document.querySelectorAll<HTMLElement>('[data-open-cart]').forEach((el) => {
-        el.setAttribute('aria-label', count > 0 ? `Abrir carrinho, ${count} ${count === 1 ? 'item' : 'itens'}, ${formatPrice(subtotal)}` : 'Abrir carrinho');
+        el.setAttribute(
+          'aria-label',
+          count > 0
+            ? `Abrir carrinho, ${count} ${count === 1 ? 'item' : 'itens'}, ${formatPrice(subtotal)}`
+            : 'Abrir carrinho',
+        );
       });
       const fab = document.querySelector<HTMLElement>('[data-fab]');
       if (fab) {
@@ -1072,7 +1226,10 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
         const label = btn.querySelector<HTMLElement>('[data-qty-label]');
         if (label) label.textContent = q > 0 ? String(q) : '';
         const nome = btn.dataset.nome ?? '';
-        btn.setAttribute('aria-label', q > 0 ? `Adicionar mais um ${nome} (${q} no carrinho)` : `Adicionar ${nome} ao carrinho`);
+        btn.setAttribute(
+          'aria-label',
+          q > 0 ? `Adicionar mais um ${nome} (${q} no carrinho)` : `Adicionar ${nome} ao carrinho`,
+        );
       });
       ultimaContagem = count;
     }
@@ -1105,9 +1262,12 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
       }
 
       footEl.hidden = false;
-      const menos = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>';
-      const lixo = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
-      const mais = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+      const menos =
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>';
+      const lixo =
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+      const mais =
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
       listEl.innerHTML = lines
         .map((l) => {
           const thumb = l.foto
@@ -1129,7 +1289,7 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
             <div class="cd-stepper">
               ${dec}
               <span class="cd-stepper__value" aria-label="Quantidade">${l.qty}</span>
-              <button type="button" class="cd-stepper__btn cd-state" data-inc="${esc(l.id)}" aria-label="Aumentar ${esc(l.nome)}">${mais}</button>
+              <button type="button" class="cd-stepper__btn cd-state" data-inc="${esc(l.id)}" aria-disabled="${l.qty >= MAX_POR_ITEM}" aria-label="Aumentar ${esc(l.nome)}">${mais}</button>
             </div>
           </div>`;
         })
@@ -1137,7 +1297,8 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
 
       summaryLinesEl.innerHTML = lines
         .map(
-          (l) => `<div class="cd-summary__row"><span>${l.qty}× ${esc(l.nome)}</span><span>${formatPrice(l.lineTotal)}</span></div>`,
+          (l) =>
+            `<div class="cd-summary__row"><span>${l.qty}× ${esc(l.nome)}</span><span>${formatPrice(l.lineTotal)}</span></div>`,
         )
         .join('');
 
@@ -1215,11 +1376,10 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
       if (addBtn) {
         e.preventDefault();
         e.stopPropagation();
-        cartStore.add(addBtn.dataset.addToCart!, 1);
         addBtn.classList.remove('is-bump');
         void addBtn.offsetWidth;
         addBtn.classList.add('is-bump');
-        avisarAdicionado(addBtn.dataset.nome ?? 'Item');
+        adicionarEAvisar(addBtn.dataset.addToCart!, addBtn.dataset.nome ?? 'Item');
         return;
       }
     });
@@ -1258,7 +1418,11 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
       // o HTML da lista e refeito: devolve o foco ao botao equivalente
       const alvo = inc ?? dec ?? rem;
       if (alvo) {
-        const sel = inc ? `[data-inc="${inc.dataset.inc}"]` : dec ? `[data-dec="${dec.dataset.dec}"], [data-remove="${dec.dataset.dec}"]` : '';
+        const sel = inc
+          ? `[data-inc="${inc.dataset.inc}"]`
+          : dec
+            ? `[data-dec="${dec.dataset.dec}"], [data-remove="${dec.dataset.dec}"]`
+            : '';
         const prox = sel ? listEl.querySelector<HTMLElement>(sel) : null;
         (prox ?? goCheckoutBtn).focus({ preventScroll: true });
       }

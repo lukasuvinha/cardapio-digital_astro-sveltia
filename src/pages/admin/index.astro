@@ -20,7 +20,17 @@ import { SITE_NAME } from '../../config/site';
     <title>{SITE_NAME} — Painel de Produtos</title>
   </head>
   <body>
-    <!-- Sveltia CMS via CDN. is:inline mantem a tag intacta (sem bundling). -->
-    <script is:inline type="module" src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <!-- Sveltia CMS via CDN. is:inline mantem a tag intacta (sem bundling).
+         VERSAO FIXA de proposito: este codigo roda com o acesso ao GitHub da
+         loja. "integrity" e a impressao digital do arquivo: se ele mudar, o
+         navegador recusa. Para atualizar (versao E integrity juntos), siga
+         docs/BUGS-E-CORRECOES.md, item 9. -->
+    <script
+      is:inline
+      type="module"
+      src="https://unpkg.com/@sveltia/cms@5.15.1/dist/sveltia-cms.js"
+      integrity="sha384-zHdRiX50P323YLcT287LiZr4TOymxiW2qmlgDknXor8+b/69HSDp9E7aTVXij939"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>

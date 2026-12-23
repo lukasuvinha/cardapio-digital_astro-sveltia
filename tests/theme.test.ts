@@ -64,7 +64,11 @@ const SELETORES: Record<string, { claro: RegExp; escuro: RegExp; fallback: RegEx
 function modos(nome: string) {
   const css = ler(THEMES[nome as keyof typeof THEMES].css);
   const s = SELETORES[nome];
-  return { claro: tokens(bloco(css, s.claro)), escuro: tokens(bloco(css, s.escuro)), fallback: tokens(bloco(css, s.fallback)) };
+  return {
+    claro: tokens(bloco(css, s.claro)),
+    escuro: tokens(bloco(css, s.escuro)),
+    fallback: tokens(bloco(css, s.fallback)),
+  };
 }
 
 // contraste WCAG
@@ -99,7 +103,14 @@ const PARES: [string, string][] = [
   ['--on-sf-v', '--sf'],
   ['--on-sf-v', '--sf-low'],
   ['--on-sf-v', '--sf-lowest'],
-  ...CATEGORIAS.flatMap((c) => [['--on-sf', c], ['--on-sf-v', c], ['--primary', c]] as [string, string][]),
+  ...CATEGORIAS.flatMap(
+    (c) =>
+      [
+        ['--on-sf', c],
+        ['--on-sf-v', c],
+        ['--primary', c],
+      ] as [string, string][],
+  ),
 ];
 
 describe('tema — componentes so usam tokens', () => {
@@ -161,7 +172,10 @@ describe.each(Object.keys(THEMES))('tema "%s"', (nome) => {
 
   it('pares de texto passam no contraste AA (4,5:1) nos dois modos', () => {
     const falhas: string[] = [];
-    for (const [modo, t] of [['claro', claro], ['escuro', escuro]] as const) {
+    for (const [modo, t] of [
+      ['claro', claro],
+      ['escuro', escuro],
+    ] as const) {
       for (const [texto, fundo] of PARES) {
         const a = t[texto];
         const b = t[fundo];

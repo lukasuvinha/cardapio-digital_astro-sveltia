@@ -5,6 +5,7 @@ Novidades do template de cardápio digital (Astro + Sveltia CMS + Cloudflare Wor
 ## [Não lançado] — 2026-11-19
 
 ### Novo
+
 - **Modo demonstração** (variável de build `PUBLIC_DEMO_MODE=true`, só no
   projeto da demo; sem ela nada muda):
   - **Faixa discreta no topo do cardápio:** "Loja de demonstração · os pedidos
@@ -22,9 +23,28 @@ Novidades do template de cardápio digital (Astro + Sveltia CMS + Cloudflare Wor
   a mesma do botão de tema, mas a escolha não fica gravada no navegador do
   visitante. Vale com ou sem o modo demonstração.
 
+### Segurança
+
+- **Painel:** o Sveltia CMS tem versão fixa e conferência de integridade. Para
+  atualizar, siga `docs/BUGS-E-CORRECOES.md`, item 9.
+- **Cabeçalhos** (`public/_headers`): `/admin` não abre dentro de outro site e um
+  SVG enviado não executa script. O cardápio continua podendo ser embutido.
+- **Cupons:** data inválida, percentual acima de 100 ou valor zerado não valem. Os
+  vencidos saem do site a cada publicação.
+- **Pedido:** até 99 unidades por item, campos com tamanho máximo, e as observações
+  não conseguem mais imitar a linha de total.
+- **Conteúdo:** redes sociais só com link do domínio da própria rede, fotos só do
+  próprio site e preço negativo recusado.
+
+### Mudou por dentro
+
+- Astro 7 e Vitest 5, com o mesmo visual.
+- `previews` no `wrangler.jsonc`, exigido pela prévia de branch da Cloudflare.
+
 ## 2026-11-18
 
 ### Melhorado
+
 - **Rodapé mais baixo e organizado:** no computador, marca e horário à
   esquerda, Sobre · Contato no centro e os ícones à direita, com uma linha de
   base para o "© ano" e o crédito. No celular, tudo alinhado à esquerda em
@@ -39,6 +59,7 @@ Novidades do template de cardápio digital (Astro + Sveltia CMS + Cloudflare Wor
   só aparece no site com ele. As mesmas redes viram botões na página Contato.
 
 ### Mudou
+
 - O rodapé não tem mais o atalho do WhatsApp: ele fica no botão dedicado da
   página Contato.
 - O crédito do rodapé passou a mostrar o nick do desenvolvedor no GitHub:
@@ -53,6 +74,7 @@ computador, as páginas Sobre e Contato ganharam conteúdo editável e o rodapé
 ficou mais útil. Cores e textos do design aprovado não mudaram.
 
 ### Novo
+
 - **Arraste para fechar:** no celular, o detalhe do produto e o carrinho
   fecham ao arrastar o painel para baixo, pela alça, pelo topo ou pelo
   conteúdo quando ele está no início. Um arrasto curto devolve o painel ao
@@ -70,6 +92,7 @@ ficou mais útil. Cores e textos do design aprovado não mudaram.
   publicar.
 
 ### Melhorado
+
 - **Nada se mexe ao abrir o carrinho ou o detalhe no computador:** a página não
   "salta" mais para o lado, o fundo escurecido cobre a tela inteira e os dois
   painéis flutuam a 24px das bordas da janela.
@@ -85,6 +108,7 @@ ficou mais útil. Cores e textos do design aprovado não mudaram.
   mais foco pelo teclado.
 
 ### Mudou
+
 - A página "Desenvolvedor" foi desativada; o crédito agora fica no rodapé de
   todas as páginas.
 - Documentação revista: README, guia do template e documentos em `docs/`
@@ -97,6 +121,7 @@ confeitaria. As regras de negócio (carrinho, cupons, entrega/retirada, fornada,
 mensagem do WhatsApp e número do pedido) não mudaram.
 
 ### Novo
+
 - **Novo visual:** barra superior e bloco do topo em rosa, chips de categoria,
   cards coloridos por categoria com botão "+" e fontes Outfit + Roboto.
 - **Detalhe do produto sem sair do cardápio:** abre em bottom sheet no celular e
@@ -113,6 +138,7 @@ mensagem do WhatsApp e número do pedido) não mudaram.
 - Animações no padrão Material 3, desligadas para quem prefere menos movimento.
 
 ### Acessibilidade
+
 - Janelas (detalhe, carrinho, foto ampliada) prendem o foco, fecham com Esc ou
   com toque no fundo e devolvem o foco ao fechar.
 - Alvos de toque de no mínimo 44px e contraste AA conferido por teste nos dois
@@ -124,6 +150,7 @@ O template virou um produto genérico: a marca de origem saiu e entrou uma loja
 fictícia, a **Doceria Exemplo**. O visual continua o mesmo.
 
 ### Novo
+
 - **Identidade da loja num só lugar:** `src/config/site.ts` reúne nome, slogan,
   descrição para SEO, logo, imagem de compartilhamento, WhatsApp, Instagram,
   título da mensagem do pedido, prefixo do número do pedido e créditos do
@@ -142,6 +169,7 @@ fictícia, a **Doceria Exemplo**. O visual continua o mesmo.
   fixos fora do tema.
 
 ### Mudou
+
 - Prefixo das classes CSS e das chaves do `localStorage` passou a ser `cd-`
   ("cardápio digital"), sem referência à marca de origem.
 - Nome do pacote e do worker: `cardapio-digital`.
@@ -149,6 +177,7 @@ fictícia, a **Doceria Exemplo**. O visual continua o mesmo.
 - Testes que dependiam da marca de origem agora leem os valores de `site.ts`.
 
 ### Corrigido
+
 - O build não avisa mais que a collection de cupons está vazia.
 - A página 404 e a confirmação do pedido apontavam para um logo que não
   existia; a og-image referenciada também não existia.
@@ -156,17 +185,20 @@ fictícia, a **Doceria Exemplo**. O visual continua o mesmo.
 ## 2026-10-30
 
 ### Novo
+
 - **Banner "Próxima fornada"** no topo do cardápio, configurável pelo painel
   (**Configurações → Próxima Fornada**): liga/desliga geral, data e hora exatas
   ou um aviso genérico "Em preparação". Vem **desligado** por padrão; o arquivo
   `src/content/configuracoes/fornada.json` traz só um exemplo fictício.
 
 ### Corrigido
+
 - O painel recusava salvar um cupom com o campo opcional **"Hora"** em branco.
-- O painel podia deixar de abrir com o erro *"The `accept` option must be a
-  string"*: o campo de foto agora usa `accept` como texto separado por vírgulas.
+- O painel podia deixar de abrir com o erro _"The `accept` option must be a
+  string"_: o campo de foto agora usa `accept` como texto separado por vírgulas.
 
 ### Testes e documentação
+
 - Novos testes para o banner (regras e renderização) e guardas no `config.yml`
   para as duas correções acima.
 - Documentação atualizada em `docs/CUPONS-E-PEDIDOS.md`,

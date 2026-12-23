@@ -49,22 +49,37 @@ describe('cupomBaseSchema', () => {
 
   it('hora e opcional (undefined quando ausente ou vazia)', () => {
     const semHora = cupomBaseSchema.parse({
-      codigo: 'X', tipo: 'percentual', valor: 10, validade: '2030-12-31',
+      codigo: 'X',
+      tipo: 'percentual',
+      valor: 10,
+      validade: '2030-12-31',
     });
     expect(semHora.hora).toBeUndefined();
     const horaVazia = cupomBaseSchema.parse({
-      codigo: 'X', tipo: 'percentual', valor: 10, validade: '2030-12-31', hora: '',
+      codigo: 'X',
+      tipo: 'percentual',
+      valor: 10,
+      validade: '2030-12-31',
+      hora: '',
     });
     expect(horaVazia.hora).toBeUndefined();
   });
 
   it('normaliza hora para HH:mm (aceita H:mm e ISO com horario)', () => {
     const r1 = cupomBaseSchema.parse({
-      codigo: 'X', tipo: 'percentual', valor: 10, validade: '2030-12-31', hora: '9:05',
+      codigo: 'X',
+      tipo: 'percentual',
+      valor: 10,
+      validade: '2030-12-31',
+      hora: '9:05',
     });
     expect(r1.hora).toBe('09:05');
     const r2 = cupomBaseSchema.parse({
-      codigo: 'X', tipo: 'percentual', valor: 10, validade: '2030-12-31', hora: '14:30',
+      codigo: 'X',
+      tipo: 'percentual',
+      valor: 10,
+      validade: '2030-12-31',
+      hora: '14:30',
     });
     expect(r2.hora).toBe('14:30');
   });

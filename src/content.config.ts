@@ -6,13 +6,13 @@
 // URLs de /public (ex.: /uploads/foo.webp), ver produto-schema.ts para o porque.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { produtoBaseSchema } from './produto-schema';
-import { cupomBaseSchema } from './cupom-schema';
-import { entregaConfigBaseSchema } from './configuracoes-schema';
-import { fornadaConfigBaseSchema } from './fornada-schema';
-import { categoriaBaseSchema } from './categoria-schema';
-import { sobrePaginaSchema, contatoPaginaSchema } from './paginas-schema';
-import { rodapeConfigSchema } from './rodape-schema';
+import { produtoBaseSchema } from './content/produto-schema';
+import { cupomBaseSchema } from './content/cupom-schema';
+import { entregaConfigBaseSchema } from './content/configuracoes-schema';
+import { fornadaConfigBaseSchema } from './content/fornada-schema';
+import { categoriaBaseSchema } from './content/categoria-schema';
+import { sobrePaginaSchema, contatoPaginaSchema } from './content/paginas-schema';
+import { rodapeConfigSchema } from './content/rodape-schema';
 
 const produtos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/produtos' }),

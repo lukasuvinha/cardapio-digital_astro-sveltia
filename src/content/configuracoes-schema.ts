@@ -18,4 +18,5 @@ export const entregaConfigBaseSchema = z.object({
   taxa_a_combinar: z.boolean().default(false),
 });
 
+/** @public tipo do schema, para quem adaptar o template (o Knip nao acusa) */
 export type EntregaConfigBase = z.infer<typeof entregaConfigBaseSchema>;
