@@ -27,6 +27,19 @@ describe('dependabot.yml', () => {
     expect(grupos.some((g) => g['applies-to'] === 'security-updates' && g.patterns.includes('*'))).toBe(true);
   });
 
+  it('@types/node acompanha o Node do projeto: major ignorada e igual a do CI', () => {
+    const regra = (de('npm')?.ignore ?? []).find((i: any) => i['dependency-name'] === '@types/node');
+    // So a major: as pequenas do @types/node continuam chegando.
+    expect(regra?.['update-types']).toEqual(['version-update:semver-major']);
+
+    const ci: any = load(readFileSync('.github/workflows/ci.yml', 'utf8'));
+    const nodeDoCi = Object.values<any>(ci.jobs)
+      .flatMap((j) => j.steps)
+      .find((p) => p.uses?.startsWith('actions/setup-node@')).with['node-version'];
+    const tipos = JSON.parse(readFileSync('package.json', 'utf8')).devDependencies['@types/node'];
+    expect(tipos.match(/\d+/)[0]).toBe(String(nodeDoCi).split('.')[0]);
+  });
+
   it('GitHub Actions: tudo num PR so', () => {
     const grupos: any[] = Object.values(de('github-actions')?.groups ?? {});
     expect(grupos.some((g) => g.patterns.includes('*'))).toBe(true);

@@ -23,6 +23,11 @@ updates:
       npm-seguranca:
         applies-to: security-updates
         patterns: ['*']
+    ignore:
+      # Os tipos devem ter a mesma versao principal do Node usado (24, em
+      # .github/workflows/ci.yml). Ao trocar de Node, suba os dois juntos, a mao.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   # Procura em .github/workflows e atualiza o SHA das actions usadas la.
   - package-ecosystem: github-actions
