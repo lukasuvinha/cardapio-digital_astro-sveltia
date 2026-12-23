@@ -1,0 +1,38 @@
+# Dependabot: robo do GitHub que abre PRs para atualizar dependencias.
+# Ele so abre o PR; quem revisa e faz o merge e uma pessoa.
+#
+# O que ele NAO ve: o Sveltia CMS, carregado por link em
+# src/pages/admin/index.astro. Esse continua manual, com o passo a passo em
+# docs/BUGS-E-CORRECOES.md, item 9.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '08:00'
+      timezone: America/Sao_Paulo
+    groups:
+      # Atualizacoes pequenas (x.Y.Z) chegam juntas num PR por semana. As grandes
+      # (X.0.0) podem quebrar o site, entao cada uma vem no proprio PR.
+      npm-pequenas:
+        patterns: ['*']
+        update-types: [minor, patch]
+      # Correcoes de seguranca nao esperam a segunda-feira.
+      npm-seguranca:
+        applies-to: security-updates
+        patterns: ['*']
+
+  # Procura em .github/workflows. Hoje nao ha nenhum workflow; a regra fica
+  # pronta para quando houver.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '08:00'
+      timezone: America/Sao_Paulo
+    groups:
+      actions:
+        patterns: ['*']

@@ -40,6 +40,8 @@ Novidades do template de cardápio digital (Astro + Sveltia CMS + Cloudflare Wor
 
 - Astro 7 e Vitest 5, com o mesmo visual.
 - `previews` no `wrangler.jsonc`, exigido pela prévia de branch da Cloudflare.
+- Dependabot semanal para npm e GitHub Actions. O Sveltia do `/admin` continua com
+  atualização manual (`docs/BUGS-E-CORRECOES.md`, item 9).
 
 ## 2026-11-18
 

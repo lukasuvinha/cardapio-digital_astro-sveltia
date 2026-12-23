@@ -209,7 +209,9 @@ script. `tests/admin-sveltia.test.ts` falha se a versão voltar a ficar solta ou
 se o `integrity` sumir. Limite: o painel baixa partes extras da mesma versão, e
 o `integrity` cobre só o arquivo principal.
 
-**Como atualizar o Sveltia** (o Dependabot não enxerga este link):
+**Como atualizar o Sveltia.** É sempre manual: o Dependabot lê o `package.json`, e
+o Sveltia é um link em `src/pages/admin/index.astro`. Ele não abre PR nem avisa de
+falha de segurança do painel, então confira os avisos de tempos em tempos.
 
 1. Escolha uma versão com alguns dias de publicada e leia as
    [notas](https://github.com/sveltia/sveltia-cms/releases) e os
