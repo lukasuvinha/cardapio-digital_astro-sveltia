@@ -24,8 +24,7 @@ updates:
         applies-to: security-updates
         patterns: ['*']
 
-  # Procura em .github/workflows. Hoje nao ha nenhum workflow; a regra fica
-  # pronta para quando houver.
+  # Procura em .github/workflows e atualiza o SHA das actions usadas la.
   - package-ecosystem: github-actions
     directory: /
     schedule:

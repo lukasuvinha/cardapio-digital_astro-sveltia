@@ -1,6 +1,6 @@
 # Testes
 
-`npm test` roda a suíte completa (Vitest). **361 testes, 30 arquivos — todos
+`npm test` roda a suíte completa (Vitest). **368 testes, 31 arquivos — todos
 passando.**
 
 ## O que é coberto
@@ -37,9 +37,17 @@ passando.**
 | `admin-sveltia.test.ts`          | 3      | **Guarda do painel**: o script do Sveltia tem versão exata, `integrity` e `crossorigin`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `headers.test.ts`                | 4      | **Guarda do `public/_headers`**: `nosniff` em tudo, iframe bloqueado só em `/admin`, script desligado em `/uploads`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `dependabot.test.ts`             | 3      | **Guarda do `.github/dependabot.yml`**: npm e GitHub Actions toda semana, atualizações agrupadas e versão grande em PR separado.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `workflow-ci.test.ts`            | 7      | **Guarda do CI**: todas as checagens presentes, permissão só de leitura, actions fixadas por SHA, nenhum segredo e nenhum texto de PR virando comando.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 Os arquivos em **negrito** são guardas de regressão criadas a partir de
 incidentes reais de produção (ver [BUGS-E-CORRECOES.md](BUGS-E-CORRECOES.md)).
+
+## No GitHub (CI)
+
+`.github/workflows/ci.yml` roda em cada PR para a `main` e em cada push na `main`:
+testes, `astro check`, ESLint, Prettier, Knip e build. Se uma checagem falha, as
+outras rodam mesmo assim, para o PR mostrar todos os problemas de uma vez. O
+workflow não publica o site; isso continua com a Cloudflare.
 
 ## Testes frágeis (atenção)
 

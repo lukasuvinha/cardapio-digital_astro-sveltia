@@ -1,0 +1,79 @@
+# Roda as checagens do projeto em cada PR para a main e em cada push na main.
+# Nao publica nada: quem publica o site e a Cloudflare.
+name: CI
+
+on:
+  # "pull_request" (e nao "pull_request_target") roda o codigo do PR sem segredos
+  # e com token limitado, mesmo quando o PR vem de fora ou do Dependabot.
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# O token do GitHub so consegue ler o codigo.
+permissions:
+  contents: read
+
+# Novo commit no mesmo PR cancela a execucao anterior. Na main nada e cancelado,
+# para todo merge ficar com um resultado.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checagens:
+    name: Testes, tipos, lint e build
+    runs-on: ubuntu-latest
+    # O padrao do GitHub e 6 horas; se travar, para antes.
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
+    steps:
+      # Actions fixadas pelo SHA: uma tag como "v7" pode ser movida para outro
+      # codigo, um SHA nao. O Dependabot atualiza o SHA e o comentario.
+      - name: Baixar o codigo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Preparar o Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # Mesma versao principal usada no desenvolvimento e no @types/node.
+          node-version: 24
+          cache: npm
+
+      # "ci" instala exatamente o package-lock.json e falha se ele nao bater.
+      - name: Instalar dependencias
+        id: instalar
+        run: npm ci
+
+      # O "if" faz cada checagem rodar mesmo que a anterior falhe: um PR mostra
+      # todos os problemas de uma vez. O resultado final continua vermelho.
+      - name: Testes (Vitest)
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: npm test
+
+      - name: Tipos (astro check)
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: npx astro check
+
+      - name: Lint (ESLint)
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: npx eslint .
+
+      - name: Formatacao (Prettier)
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: npx prettier --check .
+
+      - name: Codigo sem uso (Knip)
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: npx knip
+
+      - name: Build
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: npm run build
+
+  # TODO (fase do estudio): quando a pasta vitrine/ existir, acrescentar um job
+  # que apaga a pasta e faz o build do cardapio. Se passar, esta provado que o
+  # produto nao depende da vitrine.
