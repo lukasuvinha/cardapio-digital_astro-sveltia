@@ -136,7 +136,7 @@ Toda a aparência é definida por tokens de tema: trocar a identidade visual de
 uma loja não exige mexer nos componentes. Trocar de tema é mudar uma linha em
 `src/config/theme.ts`.
 
-São 368 testes automatizados; rode `npm test` depois de adaptar. Em cada PR, o
+São 369 testes automatizados; rode `npm test` depois de adaptar. Em cada PR, o
 GitHub Actions roda os testes, os tipos, o lint e o build.
 
 O passo a passo completo está em [README-TEMPLATE.md](README-TEMPLATE.md).
